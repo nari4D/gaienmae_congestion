@@ -315,7 +315,7 @@
   <div class="legend-item"><div class="swatch" style="background:#d1d5db"></div>公演中</div>
 </div>
 
-<script src="events.js"></script>
+<script>document.write(`<script src="events.js?t=${Date.now()}"><\/script>`); // 古いキャッシュを使わせない</script>
 <script>
 const TIME_START = 8;
 const TIME_END   = 24;
