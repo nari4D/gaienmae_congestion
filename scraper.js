@@ -108,6 +108,7 @@ function jinguDur(cat) {
 // ── 国立競技場 (JNS-E HTML) ──────────────────────────────────────────────────
 // 試合・大会・公演は「カレンダー」タブ、場内企画などは「イベント」タブに載るため両方を取得する
 const MUFG_TABS = ['calendar', 'event'];
+const MUFG_FROM = '2027-01-01'; // これより前の国立競技場の予定は載せない
 
 async function scrapeMUFG() {
   const events = [];
@@ -118,6 +119,7 @@ async function scrapeMUFG() {
   for (const tab of MUFG_TABS) {
     let tabCount = 0;
     for (const { year, month } of targetMonths) {
+      if (dateStr(year, month, 31) < MUFG_FROM) continue;
       const label = `${tab} ${year}/${pad(month)}`;
       let html;
       try { html = await fetchText(`https://jns-e.com/${tab}/page/${year}${pad(month)}/`); }
@@ -127,7 +129,7 @@ async function scrapeMUFG() {
       for (const ev of parseMufgPage(html, tab)) {
         const [y, m] = ev.date.split('-').map(Number);
         const key = `${ev.date}|${ev.title.normalize('NFKC').replace(/\s+/g, '')}`;
-        if (!inTargetRange(y, m) || seen.has(key)) continue;
+        if (ev.date < MUFG_FROM || !inTargetRange(y, m) || seen.has(key)) continue;
         seen.add(key);
         events.push(ev);
         count++;

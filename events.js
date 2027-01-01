@@ -443,22 +443,6 @@ window.SCRAPED_EVENTS = [
     "dur": 4
   },
   {
-    "date": "2026-10-16",
-    "venue": "mufg",
-    "title": "｢東京レガシースタジアム2026」開催！",
-    "open": null,
-    "start": null,
-    "dur": null
-  },
-  {
-    "date": "2026-10-16",
-    "venue": "mufg",
-    "title": "東京レガシーハーフマラソンEXPO 2026",
-    "open": null,
-    "start": null,
-    "dur": null
-  },
-  {
     "date": "2026-10-17",
     "venue": "jingu",
     "title": "東京六大学野球秋季リーグ戦",
@@ -467,36 +451,12 @@ window.SCRAPED_EVENTS = [
     "dur": 4
   },
   {
-    "date": "2026-10-17",
-    "venue": "mufg",
-    "title": "東京レガシーハーフマラソンEXPO 2026",
-    "open": null,
-    "start": null,
-    "dur": null
-  },
-  {
     "date": "2026-10-18",
     "venue": "jingu",
     "title": "東京六大学野球秋季リーグ戦",
     "open": 10.5,
     "start": 11,
     "dur": 4
-  },
-  {
-    "date": "2026-10-18",
-    "venue": "mufg",
-    "title": "｢東京レガシースタジアム2026」開催！",
-    "open": null,
-    "start": null,
-    "dur": null
-  },
-  {
-    "date": "2026-10-18",
-    "venue": "mufg",
-    "title": "｢東京レガシーハーフマラソン2026」YouTubeライブ配信決定！",
-    "open": null,
-    "start": null,
-    "dur": null
   },
   {
     "date": "2026-10-19",
@@ -505,14 +465,6 @@ window.SCRAPED_EVENTS = [
     "open": 12.5,
     "start": 13,
     "dur": 4
-  },
-  {
-    "date": "2026-10-19",
-    "venue": "mufg",
-    "title": "【10月19日開催】KOKURiTSU NEXT CLEAN ACTION",
-    "open": 9,
-    "start": 10,
-    "dur": 2.5
   },
   {
     "date": "2026-10-20",
@@ -529,22 +481,6 @@ window.SCRAPED_EVENTS = [
     "open": 8.5,
     "start": 9,
     "dur": 4
-  },
-  {
-    "date": "2026-10-21",
-    "venue": "mufg",
-    "title": "10/21東京V戦 「刀剣乱舞ONLINEｘＪリーグ」コラボイベント開催のお知らせ",
-    "open": null,
-    "start": null,
-    "dur": null
-  },
-  {
-    "date": "2026-10-21",
-    "venue": "mufg",
-    "title": "10/21 東京V戦にて、色が変わるアルミタンブラーを来場者へプレゼント！",
-    "open": null,
-    "start": null,
-    "dur": null
   },
   {
     "date": "2026-10-22",
@@ -673,14 +609,6 @@ window.SCRAPED_EVENTS = [
     "open": 12.5,
     "start": 13,
     "dur": 4
-  },
-  {
-    "date": "2026-11-08",
-    "venue": "mufg",
-    "title": "モバイルオーダー限定！生ビールが半額の500円！",
-    "open": null,
-    "start": null,
-    "dur": null
   },
   {
     "date": "2026-11-08",
