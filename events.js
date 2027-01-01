@@ -1,6 +1,6 @@
-// 自動生成 — 2027/1/1 11:35:44
-// 青年館は手動管理 (index.html の MANUAL_EVENTS)
-window.SCRAPED_EVENTS_UPDATED = "2027/1/1 11:35:44";
+// 自動生成 — 2027/1/1 11:50:22
+// 青年館の2026年以前は index.html の MANUAL_EVENTS
+window.SCRAPED_EVENTS_UPDATED = "2027/1/1 11:50:22";
 window.SCRAPED_EVENTS = [
   {
     "date": "2026-11-01",
@@ -403,6 +403,14 @@ window.SCRAPED_EVENTS = [
     "dur": 2
   },
   {
+    "date": "2027-01-09",
+    "venue": "seinen",
+    "title": "SCORE!! 〜Musical friends〜 2027",
+    "open": 17.25,
+    "start": 18,
+    "dur": 2.5
+  },
+  {
     "date": "2027-01-10",
     "venue": "mufg",
     "title": "第63回全国大学ラグビーフットボール選手権大会 決勝",
@@ -411,12 +419,84 @@ window.SCRAPED_EVENTS = [
     "dur": 2
   },
   {
+    "date": "2027-01-10",
+    "venue": "seinen",
+    "title": "SCORE!! 〜Musical friends〜 2027 昼",
+    "open": 12.25,
+    "start": 13,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-01-10",
+    "venue": "seinen",
+    "title": "SCORE!! 〜Musical friends〜 2027 夜",
+    "open": 17.25,
+    "start": 18,
+    "dur": 2.5
+  },
+  {
     "date": "2027-01-11",
     "venue": "mufg",
     "title": "第105回全国高校サッカー選手権大会 決勝",
     "open": 13.083333333333334,
     "start": 14.083333333333334,
     "dur": 2
+  },
+  {
+    "date": "2027-01-11",
+    "venue": "seinen",
+    "title": "SCORE!! 〜Musical friends〜 2027 昼",
+    "open": 12.25,
+    "start": 13,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-01-11",
+    "venue": "seinen",
+    "title": "SCORE!! 〜Musical friends〜 2027 夜",
+    "open": 17.25,
+    "start": 18,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-01-13",
+    "venue": "seinen",
+    "title": "SCORE!! 〜Musical friends〜 2027 昼",
+    "open": 12.25,
+    "start": 13,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-01-13",
+    "venue": "seinen",
+    "title": "SCORE!! 〜Musical friends〜 2027 夜",
+    "open": 17.25,
+    "start": 18,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-01-14",
+    "venue": "seinen",
+    "title": "SCORE!! 〜Musical friends〜 2027",
+    "open": 12.25,
+    "start": 13,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-01-15",
+    "venue": "seinen",
+    "title": "SCORE!! 〜Musical friends〜 2027 昼",
+    "open": 12.25,
+    "start": 13,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-01-15",
+    "venue": "seinen",
+    "title": "SCORE!! 〜Musical friends〜 2027 夜",
+    "open": 17.25,
+    "start": 18,
+    "dur": 2.5
   },
   {
     "date": "2027-01-16",
@@ -435,6 +515,14 @@ window.SCRAPED_EVENTS = [
     "dur": 2
   },
   {
+    "date": "2027-01-16",
+    "venue": "seinen",
+    "title": "細坪基佳コンサート Nature of Year 2027",
+    "open": 16.5,
+    "start": 17,
+    "dur": 2.5
+  },
+  {
     "date": "2027-01-17",
     "venue": "mufg",
     "title": "FITチャリティ・ラン2026",
@@ -451,12 +539,68 @@ window.SCRAPED_EVENTS = [
     "dur": 2
   },
   {
+    "date": "2027-01-22",
+    "venue": "seinen",
+    "title": "舞台『地雷グリコ』 昼",
+    "open": 12.75,
+    "start": 13.5,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-01-22",
+    "venue": "seinen",
+    "title": "舞台『地雷グリコ』 夜",
+    "open": 17.75,
+    "start": 18.5,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-01-23",
+    "venue": "seinen",
+    "title": "舞台『地雷グリコ』 昼",
+    "open": 12.25,
+    "start": 13,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-01-23",
+    "venue": "seinen",
+    "title": "舞台『地雷グリコ』 夜",
+    "open": 17.25,
+    "start": 18,
+    "dur": 2.5
+  },
+  {
     "date": "2027-01-24",
     "venue": "rugby",
     "title": "NTTジャパンラグビー リーグワン 2026-27 DIVISION.1 第6節 B武蔵 vs 静岡BR",
     "open": 14,
     "start": 14.5,
     "dur": 2
+  },
+  {
+    "date": "2027-01-24",
+    "venue": "seinen",
+    "title": "舞台『地雷グリコ』 昼",
+    "open": 11.25,
+    "start": 12,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-01-24",
+    "venue": "seinen",
+    "title": "舞台『地雷グリコ』 夜",
+    "open": 16.25,
+    "start": 17,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-01-30",
+    "venue": "seinen",
+    "title": "真心ブラザーズ ライブ・ツアー『TWIN MOUNTAIN TRAILS』",
+    "open": 16.25,
+    "start": 17,
+    "dur": 2.5
   },
   {
     "date": "2027-01-31",
@@ -467,12 +611,60 @@ window.SCRAPED_EVENTS = [
     "dur": 4.75
   },
   {
+    "date": "2027-02-05",
+    "venue": "seinen",
+    "title": "舞台『Lady Duke ～シャルル･ペロー「青ひげ」より～』",
+    "open": 17.75,
+    "start": 18.5,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-02-06",
+    "venue": "seinen",
+    "title": "舞台『Lady Duke ～シャルル･ペロー「青ひげ」より～』 昼",
+    "open": 12.25,
+    "start": 13,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-02-06",
+    "venue": "seinen",
+    "title": "舞台『Lady Duke ～シャルル･ペロー「青ひげ」より～』 夜",
+    "open": 16.25,
+    "start": 17,
+    "dur": 2.5
+  },
+  {
     "date": "2027-02-07",
     "venue": "mufg",
     "title": "“安心エントリー for ランナー” PRESENTS MUFGスタジアム（国立競技場）リレーマラソン",
     "open": 11.25,
     "start": 13,
     "dur": 2
+  },
+  {
+    "date": "2027-02-07",
+    "venue": "seinen",
+    "title": "舞台『Lady Duke ～シャルル･ペロー「青ひげ」より～』",
+    "open": 12.25,
+    "start": 13,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-02-09",
+    "venue": "seinen",
+    "title": "舞台『Lady Duke ～シャルル･ペロー「青ひげ」より～』",
+    "open": 17.75,
+    "start": 18.5,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-02-10",
+    "venue": "seinen",
+    "title": "舞台『Lady Duke ～シャルル･ペロー「青ひげ」より～』",
+    "open": 13.25,
+    "start": 14,
+    "dur": 2.5
   },
   {
     "date": "2027-02-11",
@@ -483,6 +675,22 @@ window.SCRAPED_EVENTS = [
     "dur": 2
   },
   {
+    "date": "2027-02-11",
+    "venue": "seinen",
+    "title": "舞台『Lady Duke ～シャルル･ペロー「青ひげ」より～』",
+    "open": 12.25,
+    "start": 13,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-02-12",
+    "venue": "seinen",
+    "title": "舞台『Lady Duke ～シャルル･ペロー「青ひげ」より～』",
+    "open": 13.25,
+    "start": 14,
+    "dur": 2.5
+  },
+  {
     "date": "2027-02-13",
     "venue": "rugby",
     "title": "NTTジャパンラグビー リーグワン 2026-27 DIVISION.1 第8節 横浜E vs BR東京",
@@ -491,12 +699,36 @@ window.SCRAPED_EVENTS = [
     "dur": null
   },
   {
+    "date": "2027-02-13",
+    "venue": "seinen",
+    "title": "舞台『Lady Duke ～シャルル･ペロー「青ひげ」より～』 昼",
+    "open": 12.25,
+    "start": 13,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-02-13",
+    "venue": "seinen",
+    "title": "舞台『Lady Duke ～シャルル･ペロー「青ひげ」より～』 夜",
+    "open": 16.25,
+    "start": 17,
+    "dur": 2.5
+  },
+  {
     "date": "2027-02-14",
     "venue": "mufg",
     "title": "２０２６／２７明治安田Ｊ１リーグ「MUFG THE国立DAY」第21節：東京ヴェルディ vs 浦和レッズ",
     "open": null,
     "start": null,
     "dur": null
+  },
+  {
+    "date": "2027-02-14",
+    "venue": "seinen",
+    "title": "舞台『Lady Duke ～シャルル･ペロー「青ひげ」より～』",
+    "open": 12.25,
+    "start": 13,
+    "dur": 2.5
   },
   {
     "date": "2027-02-20",
@@ -513,6 +745,30 @@ window.SCRAPED_EVENTS = [
     "open": null,
     "start": null,
     "dur": null
+  },
+  {
+    "date": "2027-02-23",
+    "venue": "seinen",
+    "title": "ミュージカル『9 to 5』",
+    "open": 17.25,
+    "start": 18,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-02-24",
+    "venue": "seinen",
+    "title": "ミュージカル『9 to 5』",
+    "open": 12.25,
+    "start": 13,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-02-25",
+    "venue": "seinen",
+    "title": "ミュージカル『9 to 5』",
+    "open": 12.25,
+    "start": 13,
+    "dur": 2.5
   },
   {
     "date": "2027-02-27",
@@ -539,12 +795,140 @@ window.SCRAPED_EVENTS = [
     "dur": null
   },
   {
+    "date": "2027-02-27",
+    "venue": "seinen",
+    "title": "ミュージカル『9 to 5』 昼",
+    "open": 11.25,
+    "start": 12,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-02-27",
+    "venue": "seinen",
+    "title": "ミュージカル『9 to 5』 夜",
+    "open": 16.25,
+    "start": 17,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-02-28",
+    "venue": "seinen",
+    "title": "ミュージカル『9 to 5』",
+    "open": 12.25,
+    "start": 13,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-03-01",
+    "venue": "seinen",
+    "title": "ミュージカル『9 to 5』",
+    "open": 12.25,
+    "start": 13,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-03-02",
+    "venue": "seinen",
+    "title": "ミュージカル『9 to 5』",
+    "open": 12.25,
+    "start": 13,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-03-03",
+    "venue": "seinen",
+    "title": "ミュージカル『9 to 5』 昼",
+    "open": 12.25,
+    "start": 13,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-03-03",
+    "venue": "seinen",
+    "title": "ミュージカル『9 to 5』 夜",
+    "open": 17.25,
+    "start": 18,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-03-05",
+    "venue": "seinen",
+    "title": "ミュージカル『9 to 5』",
+    "open": 12.25,
+    "start": 13,
+    "dur": 2.5
+  },
+  {
     "date": "2027-03-06",
     "venue": "mufg",
     "title": "２０２６／２７明治安田Ｊ１リーグ「MUFG THE国立DAY」第24節：東京ヴェルディ vs 横浜F・マリノス",
     "open": null,
     "start": null,
     "dur": null
+  },
+  {
+    "date": "2027-03-06",
+    "venue": "seinen",
+    "title": "ミュージカル『9 to 5』 昼",
+    "open": 11.25,
+    "start": 12,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-03-06",
+    "venue": "seinen",
+    "title": "ミュージカル『9 to 5』 夜",
+    "open": 16.25,
+    "start": 17,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-03-07",
+    "venue": "seinen",
+    "title": "ミュージカル『9 to 5』 昼",
+    "open": 11.25,
+    "start": 12,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-03-07",
+    "venue": "seinen",
+    "title": "ミュージカル『9 to 5』 夜",
+    "open": 16.25,
+    "start": 17,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-03-08",
+    "venue": "seinen",
+    "title": "ミュージカル『9 to 5』",
+    "open": 12.25,
+    "start": 13,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-03-09",
+    "venue": "seinen",
+    "title": "ミュージカル『9 to 5』 昼",
+    "open": 12.25,
+    "start": 13,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-03-09",
+    "venue": "seinen",
+    "title": "ミュージカル『9 to 5』 夜",
+    "open": 17.25,
+    "start": 18,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-03-10",
+    "venue": "seinen",
+    "title": "ミュージカル『9 to 5』",
+    "open": 12.25,
+    "start": 13,
+    "dur": 2.5
   },
   {
     "date": "2027-03-12",
@@ -561,6 +945,14 @@ window.SCRAPED_EVENTS = [
     "open": null,
     "start": null,
     "dur": null
+  },
+  {
+    "date": "2027-03-12",
+    "venue": "seinen",
+    "title": "石井竜也オーケストラコンサート2027「EARTH MIND」",
+    "open": 17.25,
+    "start": 18,
+    "dur": 2.5
   },
   {
     "date": "2027-03-13",
@@ -651,11 +1043,59 @@ window.SCRAPED_EVENTS = [
     "dur": null
   },
   {
+    "date": "2027-04-05",
+    "venue": "seinen",
+    "title": "花組 日本青年館ホール公演 幻想秘抄『にぎたつの海に月出づ』",
+    "open": 14.25,
+    "start": 15,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-04-06",
+    "venue": "seinen",
+    "title": "花組 日本青年館ホール公演 幻想秘抄『にぎたつの海に月出づ』 昼",
+    "open": 10.25,
+    "start": 11,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-04-06",
+    "venue": "seinen",
+    "title": "花組 日本青年館ホール公演 幻想秘抄『にぎたつの海に月出づ』 夜",
+    "open": 14.25,
+    "start": 15,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-04-07",
+    "venue": "seinen",
+    "title": "花組 日本青年館ホール公演 幻想秘抄『にぎたつの海に月出づ』 昼",
+    "open": 10.25,
+    "start": 11,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-04-07",
+    "venue": "seinen",
+    "title": "花組 日本青年館ホール公演 幻想秘抄『にぎたつの海に月出づ』 夜",
+    "open": 14.25,
+    "start": 15,
+    "dur": 2.5
+  },
+  {
     "date": "2027-04-08",
     "venue": "mufg",
     "title": "BTS WORLD TOUR 'ARIRANG' IN JAPAN",
     "open": 15,
     "start": 18,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-04-09",
+    "venue": "seinen",
+    "title": "花組 日本青年館ホール公演 幻想秘抄『にぎたつの海に月出づ』",
+    "open": 12.25,
+    "start": 13,
     "dur": 2.5
   },
   {
@@ -667,11 +1107,75 @@ window.SCRAPED_EVENTS = [
     "dur": 2.5
   },
   {
+    "date": "2027-04-10",
+    "venue": "seinen",
+    "title": "花組 日本青年館ホール公演 幻想秘抄『にぎたつの海に月出づ』 昼",
+    "open": 10.25,
+    "start": 11,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-04-10",
+    "venue": "seinen",
+    "title": "花組 日本青年館ホール公演 幻想秘抄『にぎたつの海に月出づ』 夜",
+    "open": 14.25,
+    "start": 15,
+    "dur": 2.5
+  },
+  {
     "date": "2027-04-11",
     "venue": "mufg",
     "title": "BTS WORLD TOUR 'ARIRANG' IN JAPAN",
     "open": 15,
     "start": 18,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-04-11",
+    "venue": "seinen",
+    "title": "花組 日本青年館ホール公演 幻想秘抄『にぎたつの海に月出づ』 昼",
+    "open": 10.25,
+    "start": 11,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-04-11",
+    "venue": "seinen",
+    "title": "花組 日本青年館ホール公演 幻想秘抄『にぎたつの海に月出づ』 夜",
+    "open": 14.25,
+    "start": 15,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-04-12",
+    "venue": "seinen",
+    "title": "花組 日本青年館ホール公演 幻想秘抄『にぎたつの海に月出づ』",
+    "open": 12.25,
+    "start": 13,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-04-13",
+    "venue": "seinen",
+    "title": "花組 日本青年館ホール公演 幻想秘抄『にぎたつの海に月出づ』 昼",
+    "open": 10.25,
+    "start": 11,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-04-13",
+    "venue": "seinen",
+    "title": "花組 日本青年館ホール公演 幻想秘抄『にぎたつの海に月出づ』 夜",
+    "open": 14.25,
+    "start": 15,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-04-14",
+    "venue": "seinen",
+    "title": "花組 日本青年館ホール公演 幻想秘抄『にぎたつの海に月出づ』",
+    "open": 12.25,
+    "start": 13,
     "dur": 2.5
   },
   {
@@ -691,6 +1195,22 @@ window.SCRAPED_EVENTS = [
     "dur": 2.5
   },
   {
+    "date": "2027-04-25",
+    "venue": "seinen",
+    "title": "舞台『魔法使いの約束』Skin-Deep Comedy〜chapter 1〜",
+    "open": null,
+    "start": null,
+    "dur": null
+  },
+  {
+    "date": "2027-04-26",
+    "venue": "seinen",
+    "title": "舞台『魔法使いの約束』Skin-Deep Comedy〜chapter 1〜",
+    "open": null,
+    "start": null,
+    "dur": null
+  },
+  {
     "date": "2027-04-27",
     "venue": "mufg",
     "title": "BTS WORLD TOUR 'ARIRANG' IN JAPAN",
@@ -699,11 +1219,115 @@ window.SCRAPED_EVENTS = [
     "dur": 2.5
   },
   {
+    "date": "2027-04-27",
+    "venue": "seinen",
+    "title": "舞台『魔法使いの約束』Skin-Deep Comedy〜chapter 1〜",
+    "open": null,
+    "start": null,
+    "dur": null
+  },
+  {
     "date": "2027-04-28",
     "venue": "mufg",
     "title": "BTS WORLD TOUR 'ARIRANG' IN JAPAN",
     "open": 13,
     "start": 16,
     "dur": 2.5
+  },
+  {
+    "date": "2027-04-28",
+    "venue": "seinen",
+    "title": "舞台『魔法使いの約束』Skin-Deep Comedy〜chapter 1〜",
+    "open": null,
+    "start": null,
+    "dur": null
+  },
+  {
+    "date": "2027-04-29",
+    "venue": "seinen",
+    "title": "舞台『魔法使いの約束』Skin-Deep Comedy〜chapter 1〜",
+    "open": null,
+    "start": null,
+    "dur": null
+  },
+  {
+    "date": "2027-04-30",
+    "venue": "seinen",
+    "title": "舞台『魔法使いの約束』Skin-Deep Comedy〜chapter 1〜",
+    "open": null,
+    "start": null,
+    "dur": null
+  },
+  {
+    "date": "2027-05-01",
+    "venue": "seinen",
+    "title": "舞台『魔法使いの約束』Skin-Deep Comedy〜chapter 1〜",
+    "open": null,
+    "start": null,
+    "dur": null
+  },
+  {
+    "date": "2027-05-02",
+    "venue": "seinen",
+    "title": "舞台『魔法使いの約束』Skin-Deep Comedy〜chapter 1〜",
+    "open": null,
+    "start": null,
+    "dur": null
+  },
+  {
+    "date": "2027-05-03",
+    "venue": "seinen",
+    "title": "舞台『魔法使いの約束』Skin-Deep Comedy〜chapter 1〜",
+    "open": null,
+    "start": null,
+    "dur": null
+  },
+  {
+    "date": "2027-05-04",
+    "venue": "seinen",
+    "title": "舞台『魔法使いの約束』Skin-Deep Comedy〜chapter 1〜",
+    "open": null,
+    "start": null,
+    "dur": null
+  },
+  {
+    "date": "2027-05-05",
+    "venue": "seinen",
+    "title": "舞台『魔法使いの約束』Skin-Deep Comedy〜chapter 1〜",
+    "open": null,
+    "start": null,
+    "dur": null
+  },
+  {
+    "date": "2027-05-06",
+    "venue": "seinen",
+    "title": "舞台『魔法使いの約束』Skin-Deep Comedy〜chapter 1〜",
+    "open": null,
+    "start": null,
+    "dur": null
+  },
+  {
+    "date": "2027-05-07",
+    "venue": "seinen",
+    "title": "舞台『魔法使いの約束』Skin-Deep Comedy〜chapter 1〜",
+    "open": null,
+    "start": null,
+    "dur": null
+  },
+  {
+    "date": "2027-05-08",
+    "venue": "seinen",
+    "title": "舞台『魔法使いの約束』Skin-Deep Comedy〜chapter 1〜",
+    "open": null,
+    "start": null,
+    "dur": null
+  },
+  {
+    "date": "2027-05-09",
+    "venue": "seinen",
+    "title": "舞台『魔法使いの約束』Skin-Deep Comedy〜chapter 1〜",
+    "open": null,
+    "start": null,
+    "dur": null
   }
 ];

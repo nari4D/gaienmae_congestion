@@ -20,5 +20,14 @@ if ($LASTEXITCODE -eq 0) {
 }
 
 git commit -m "auto update"
-git push
-Write-Host "Done."
+# Retry push, and report failure to Task Scheduler
+for ($i = 1; $i -le 3; $i++) {
+    git push
+    if ($LASTEXITCODE -eq 0) {
+        Write-Host "Done."
+        exit 0
+    }
+    Write-Host "Push failed (attempt $i)."
+    if ($i -lt 3) { Start-Sleep -Seconds 20 }
+}
+exit 1

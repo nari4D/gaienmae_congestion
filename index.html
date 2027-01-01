@@ -345,7 +345,7 @@ const DOW = ['日','月','火','水','木','金','土'];
 function pct(h) { return ((h - TIME_START) / TOTAL_H * 100).toFixed(4) + '%'; }
 function pctW(dur) { return (dur / TOTAL_H * 100).toFixed(4) + '%'; }
 
-// ── 手動管理イベント (青年館: 公式サイトに公演時刻の掲載なし) ──────────────
+// ── 手動管理イベント (青年館は2026年まで。2027年以降は scraper.js が自動取得) ──────────────
 // [date, venue, title, open, start, dur]
 const MANUAL_EVENTS = [
   // 4月
@@ -463,9 +463,6 @@ const MANUAL_EVENTS = [
   ['2026-12-15','seinen','ミュージカル 南くんの恋人 昼',12.25,13,2.5],
   ['2026-12-15','seinen','ミュージカル 南くんの恋人 夜',17.25,18,2.5],
   ['2026-12-16','seinen','ミュージカル 南くんの恋人',11.25,12,2.5],
-  // 2027年1月
-  ['2027-01-16','seinen','細坪基佳 コンサート',16.5,17,2],
-  ['2027-01-30','seinen','真心ブラザーズ ライブ',null,null,null],
 ].map(([date, venue, title, open, start, dur]) => ({ date, venue, title, open, start, dur }));
 
 // scraper.js 未実行時のフォールバック (神宮/国立/秩父宮 の手入力データ)

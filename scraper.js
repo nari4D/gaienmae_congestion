@@ -1,11 +1,11 @@
 /**
  * 外苑前エリア イベントスクレイパー
  *
- * 取得対象: 神宮球場 / 国立競技場 / 秩父宮
- * 青年館は公式サイトに公演時刻がないため手動管理 (index.html の MANUAL_EVENTS)
+ * 取得対象: 神宮球場 / 国立競技場 / 秩父宮 / 青年館
+ * 青年館の2026年以前の公演は index.html の MANUAL_EVENTS
  *
  * 使い方:
- *   node scraper.js              # 今月から4ヶ月分
+ *   node scraper.js              # 2ヶ月前から8ヶ月分
  *   node scraper.js 2026 5       # 2026年5月から4ヶ月分
  *   node scraper.js 2026 5 6     # 2026年5月から6ヶ月分
  */
@@ -14,19 +14,20 @@
 
 const fs   = require('fs');
 const path = require('path');
+const { readHtmlTables, readImage } = require('./schedule_reader');
 
 const OUT_FILE = path.join(__dirname, 'events.js');
 
 // ── 対象月を決定 ─────────────────────────────────────────────────────────────
 const args = process.argv.slice(2);
 const now  = new Date();
-// デフォルト: 2ヶ月前から6ヶ月分 (過去データが消えないよう)
+// デフォルト: 2ヶ月前から8ヶ月分 (過去データが消えないよう)
 let defaultYear  = now.getFullYear();
 let defaultMonth = now.getMonth() + 1 - 2; // 2ヶ月前
 if (defaultMonth <= 0) { defaultMonth += 12; defaultYear--; }
 const startYear  = args[0] ? parseInt(args[0]) : defaultYear;
 const startMonth = args[1] ? parseInt(args[1]) : defaultMonth;
-const monthCount = args[2] ? parseInt(args[2]) : 6;
+const monthCount = args[2] ? parseInt(args[2]) : 8;
 
 const targetMonths = [];
 for (let i = 0; i < monthCount; i++) {
@@ -56,6 +57,7 @@ function inTargetRange(y, m) {
 async function fetchText(url) {
   const res = await fetch(url, {
     headers: { 'User-Agent': 'Mozilla/5.0 (compatible; GaienmaeBot/1.0)' },
+    signal: AbortSignal.timeout(30000),
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}: ${url}`);
   return res.text();
@@ -288,6 +290,205 @@ function parseRugbyPage(html) {
   return events;
 }
 
+// ── 青年館 (公演案内ページ) ─────────────────────────────────────────────────
+// 日程は公演案内ページから自動取得。開演時刻は同ページに載らないため、
+// リンク先の公演公式ページから 表 → SEINEN_TIMES (確認済みの控え) → 画像 の順に読み取る。
+// どれも読めなければ前回取れた時刻を使い、それもなければ「時刻未掲載」と表示する
+const SEINEN_URL  = 'https://seinenkan-hall.com/performance';
+const SEINEN_FROM = '2027-01-01'; // これより前は index.html の MANUAL_EVENTS
+const SEINEN_OPEN_LEAD = 0.75;    // 開場時刻の掲載がなければ45分前と推定
+const SEINEN_DUR       = 2.5;     // 上演時間の推定
+
+// 公式で確認した時刻表の控え (自動で読めなかったときに使う)
+// title: 公演名に含まれる文字列 / days: 日付 → 開演時刻。期間内で days にない日は休演日
+const SEINEN_TIMES = [
+  { title: 'SCORE!!', days: { // https://contentsbusiness.aoi-pro.com/aoistage/work/score2027/
+    '2027-01-09': [18], '2027-01-10': [13, 18], '2027-01-11': [13, 18],
+    '2027-01-13': [13, 18], '2027-01-14': [13], '2027-01-15': [13, 18],
+  } },
+  { title: '地雷グリコ', days: { // https://stage-guriko.com/
+    '2027-01-22': [13.5, 18.5], '2027-01-23': [13, 18], '2027-01-24': [12, 17],
+  } },
+  { title: 'Lady Duke', days: { // https://ladyduke2027.com/schedule.html
+    '2027-02-05': [18.5], '2027-02-06': [13, 17], '2027-02-07': [13], '2027-02-09': [18.5],
+    '2027-02-10': [14], '2027-02-11': [13], '2027-02-12': [14], '2027-02-13': [13, 17], '2027-02-14': [13],
+  } },
+  { title: '9 to 5', days: { // https://9to5.jp/ (貸切公演を含む)
+    '2027-02-23': [18], '2027-02-24': [13], '2027-02-25': [13], '2027-02-27': [12, 17], '2027-02-28': [13],
+    '2027-03-01': [13], '2027-03-02': [13], '2027-03-03': [13, 18], '2027-03-05': [13], '2027-03-06': [12, 17],
+    '2027-03-07': [12, 17], '2027-03-08': [13], '2027-03-09': [13, 18], '2027-03-10': [13],
+  } },
+  { title: 'EARTH MIND', open: 0.75, days: { // https://www.t-stone.com/news/detail/4VK5twpqYZjkVM6seoSd
+    '2027-03-12': [18],
+  } },
+  { title: 'にぎたつの海に月出づ', days: { // https://kageki.hankyu.co.jp/revue/2027/nigitatsunoumi/schedule_seinenkan.html (貸切公演を含む)
+    '2027-04-05': [15], '2027-04-06': [11, 15], '2027-04-07': [11, 15], '2027-04-09': [13], '2027-04-10': [11, 15],
+    '2027-04-11': [11, 15], '2027-04-12': [13], '2027-04-13': [11, 15], '2027-04-14': [13],
+  } },
+];
+
+async function scrapeSeinen() {
+  console.log('[青年館] HTML取得中...');
+  const cards = parseSeinenPage(await fetchText(SEINEN_URL));
+  if (!cards.length) throw new Error('公演を1件も読み取れません (ページ構造の変更の可能性)');
+
+  const first = dateStr(targetMonths[0].year, targetMonths[0].month, 1);
+  const events = [];
+  for (const card of cards) {
+    if (!card.dates.length) { console.warn(`  日程を読み取れません: ${card.title} (${card.schedule})`); continue; }
+    const dates = card.dates.filter(d => d >= SEINEN_FROM && d >= first);
+    if (!dates.length) continue;
+
+    const found = await findSeinenTimes(card);
+    if (found) console.log(`  ${card.title}: ${found.from}`);
+
+    const untimed = [];
+    for (const date of dates) {
+      const base = { date, venue: 'seinen', title: card.title };
+      const shows = found && found.days[date];
+      if (shows) { // 空配列は休演日
+        shows.forEach((show, k) => events.push({
+          ...base, title: card.title + (shows.length === 2 ? [' 昼', ' 夜'][k] : ''), ...show, dur: SEINEN_DUR,
+        }));
+        continue;
+      }
+      const prev = previousEvents().filter(ev => ev.venue === 'seinen' && ev.date === date && ev.start !== null
+        && ev.title.replace(/ [昼夜]$/, '') === card.title);
+      if (prev.length) { events.push(...prev); continue; }
+      events.push({ ...base, open: null, start: null, dur: null });
+      untimed.push(date);
+    }
+    if (untimed.length) console.warn(`  時刻未掲載 ${untimed.length}日: ${card.title} ${card.url}`);
+  }
+  console.log(`[青年館] 計${events.length}件`);
+  return events;
+}
+
+// 公演の開演時刻を探す → { from, days: { 日付: [{ open, start }] } } または null
+async function findSeinenTimes(card) {
+  const { dates } = card;
+  const pack = (from, days, lead = SEINEN_OPEN_LEAD) => ({
+    from, days: Object.fromEntries(Object.entries(days).map(([d, hs]) => [d, hs.map(h => ({ open: h - lead, start: h }))])),
+  });
+
+  const pages = card.url ? await fetchShowPages(card) : [];
+  for (const { html } of pages) {
+    const days = readHtmlTables(html, dates);
+    if (days) return pack('公式ページの表', days);
+    if (dates.length === 1) {
+      const show = findShowTime(htmlToText(html), dates[0]);
+      if (show) return { from: '公式ページの本文', days: { [dates[0]]: [show] } };
+    }
+  }
+
+  const table = SEINEN_TIMES.find(t => card.title.includes(t.title) && Object.keys(t.days).some(d => dates.includes(d)));
+  if (table) {
+    const known = Object.keys(table.days).sort();
+    const days  = {};
+    for (const d of dates) {
+      if (table.days[d]) days[d] = table.days[d];
+      else if (d > known[0] && d < known[known.length - 1]) days[d] = []; // 休演日
+    }
+    return pack('登録済みの時刻表', days, table.open);
+  }
+
+  const images = new Set();
+  for (const { url, html } of pages) {
+    for (const [tag] of html.matchAll(/<img[^>]+>/gi)) {
+      const src = (tag.match(/\s(?:data-src|src)="([^"]+)"/i) || [])[1];
+      if (src && /sche|hoshi|calendar|timetable|time_?table|nittei|日程|スケジュール|星取|公演/i.test(tag) && !/\.svg/i.test(src)) {
+        try { images.add(new URL(src.replace(/&amp;/g, '&'), url).href); } catch { /* 不正なURL */ }
+      }
+    }
+  }
+  for (const src of [...images].filter(u => /^https?:/.test(u)).slice(0, 8)) {
+    try {
+      const res = await fetch(src, { signal: AbortSignal.timeout(20000) });
+      if (!res.ok) continue;
+      const buf = Buffer.from(await res.arrayBuffer());
+      if (buf.length > 15e6) continue;
+      const days = readImage(buf, dates);
+      if (days) return pack('日程表の画像', days);
+    } catch (e) { console.warn(`  ${card.title}: 画像を読めません (${src} ${e.message.split('\n')[0]})`); }
+  }
+  return null;
+}
+
+// 公演ページと、そこからリンクされた同じサイトの日程・チケットのページ
+async function fetchShowPages(card) {
+  let html;
+  try { html = await fetchText(card.url); }
+  catch (e) { console.warn(`  ${card.title}: 公演ページを読めません (${e.message})`); return []; }
+
+  const links = new Set();
+  for (const [, href, body] of html.matchAll(/<a[^>]+href="([^"#]+)[^"]*"[^>]*>([\s\S]*?)<\/a>/gi)) {
+    if (!/sche|ticket|stage|outline|calendar|日程|スケジュール|公演|チケット/i.test(href + htmlToText(body))) continue;
+    try {
+      const u = new URL(href.replace(/&amp;/g, '&'), card.url);
+      if (u.host === new URL(card.url).host && u.href !== card.url && !/\.(?:pdf|jpe?g|png|webp|zip)$/i.test(u.pathname)) links.add(u.href);
+    } catch { /* 不正なURL */ }
+  }
+  // 公演ページと同じ階層にあるものを優先する
+  const base = card.url.replace(/[^/]*$/, '');
+  const subs = [...links].sort((a, b) => b.startsWith(base) - a.startsWith(base)).slice(0, 6);
+  const rest = await Promise.all(subs.map(async url => {
+    try { return { url, html: await fetchText(url) }; } catch { return null; }
+  }));
+  return [{ url: card.url, html }, ...rest.filter(Boolean)];
+}
+
+// 公開中・終了の両方のカードを読む
+function parseSeinenPage(html) {
+  const cards = [];
+  for (const [raw] of html.matchAll(/<li class="performanceCard">[\s\S]*?<\/li>/g)) {
+    const titleM = raw.match(/<h3 class="performanceCard-tit"[^>]*>([\s\S]*?)<\/h3>/);
+    const timeM  = raw.match(/<div class="performanceCard-time"[^>]*>([\s\S]*?)<\/div>/);
+    const urlM   = raw.match(/<a[^>]*href="(https?:[^"]+)"/);
+    if (!titleM || !timeM) continue;
+    // 「⽉」「⼼」など見た目が同じ別文字 (康熙部首) を通常の漢字に直す
+    const title    = htmlToText(titleM[1]).replace(/[\u2E80-\u2FDF]/g, c => c.normalize('NFKC'));
+    const schedule = htmlToText(timeM[1]);
+    cards.push({ title, schedule, url: urlM ? urlM[1].replace(/&amp;/g, '&') : '', dates: parseSeinenDates(schedule) });
+  }
+  return cards;
+}
+
+// "2027年1月9日(土)〜1月15日(金)" は間の日も埋め、"11月17日（火）・18日（水）" は列挙された日だけにする
+function parseSeinenDates(text) {
+  const t = text.normalize('NFKC');
+  const dates = [];
+  let y = null, m = null, end = 0;
+  for (const k of t.matchAll(/(?:(\d{4})年\s*)?(?:(\d{1,2})月\s*)?(\d{1,2})日/g)) {
+    const month = k[2] ? +k[2] : m;
+    if (k[1]) y = +k[1];
+    else if (y && m && month < m) y++; // 年またぎ
+    m = month;
+    if (!y || !m) return [];
+    const date = dateStr(y, m, +k[3]);
+    const isRange = dates.length && /[~〜\-–—−ー]/.test(t.slice(end, k.index));
+    if (isRange) dates.push(...daysBetween(dates[dates.length - 1], date).slice(1));
+    else dates.push(date);
+    end = k.index + k[0].length;
+  }
+  return [...new Set(dates)];
+}
+
+// 公演ページの本文から、その日付の直後にある開演時刻を読む。会場が青年館と確認できなければ採用しない
+function findShowTime(text, date) {
+  const t = text.normalize('NFKC');
+  const [, mo, da] = date.split('-').map(Number);
+  for (const k of t.matchAll(/(\d{1,2})\s*月\s*(\d{1,2})\s*日/g)) {
+    if (+k[1] !== mo || +k[2] !== da) continue;
+    const near = t.slice(k.index + k[0].length, k.index + k[0].length + 200).split(/\d{1,2}\s*月\s*\d{1,2}\s*日/)[0];
+    const startM = near.match(/(?:開演|START)\s*:?\s*(\d{1,2}:\d{2})/i);
+    if (!startM || !near.includes('青年館')) continue;
+    const openM = near.match(/(?:開場|OPEN)\s*:?\s*(\d{1,2}:\d{2})/i);
+    const start = toH(startM[1]);
+    return { open: openM ? toH(openM[1]) : start - SEINEN_OPEN_LEAD, start, dur: SEINEN_DUR };
+  }
+  return null;
+}
+
 // ── メイン ──────────────────────────────────────────────────────────────────
 // 1会場の取得に失敗しても他会場の更新は止めず、その会場は前回のデータを残す
 async function orPrevious(venue, scrape) {
@@ -312,12 +513,13 @@ async function main() {
     orPrevious('jingu', scrapeJingu),
     orPrevious('mufg',  scrapeMUFG),
     orPrevious('rugby', scrapeChichibunomiya),
+    orPrevious('seinen', scrapeSeinen),
   ])).flat();
   all.sort((a, b) => a.date.localeCompare(b.date));
 
   const generated = new Date().toLocaleString('ja-JP');
   const js = `// 自動生成 — ${generated}
-// 青年館は手動管理 (index.html の MANUAL_EVENTS)
+// 青年館の2026年以前は index.html の MANUAL_EVENTS
 window.SCRAPED_EVENTS_UPDATED = "${generated}";
 window.SCRAPED_EVENTS = ${JSON.stringify(all, null, 2)};
 `;
@@ -331,4 +533,4 @@ if (require.main === module) {
   main().catch(err => { console.error('エラー:', err.message); process.exit(1); });
 }
 
-module.exports = { parseMufgPage, parseMufgTime, scrapeMUFG, parseRugbyPage, scrapeChichibunomiya };
+module.exports = { parseMufgPage, parseMufgTime, scrapeMUFG, parseRugbyPage, scrapeChichibunomiya, parseSeinenPage, parseSeinenDates, findShowTime };
