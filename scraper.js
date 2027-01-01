@@ -489,6 +489,42 @@ function findShowTime(text, date) {
   return null;
 }
 
+// ── 祝日 (内閣府のCSV) ───────────────────────────────────────────────────────
+const HOLIDAY_URL  = 'https://www8.cao.go.jp/chosei/shukujitsu/syukujitsu.csv';
+const HOLIDAY_FROM = '2026-01-01';
+
+async function scrapeHolidays() {
+  try {
+    const res = await fetch(HOLIDAY_URL, { signal: AbortSignal.timeout(30000) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const holidays = parseHolidays(new TextDecoder('shift_jis').decode(await res.arrayBuffer()));
+    const count = Object.keys(holidays).length;
+    if (!count) throw new Error('祝日を1件も読み取れません');
+    console.log(`[祝日] ${count}日`);
+    return holidays;
+  } catch (e) {
+    console.error(`警告: 祝日の取得に失敗。前回のデータを残します (${e.message})`);
+    const m = fs.readFileSync(OUT_FILE, 'utf8').match(/window\.HOLIDAYS = (\{[^}]*\});/);
+    return m ? JSON.parse(m[1]) : {};
+  }
+}
+
+function parseHolidays(csv) {
+  const holidays = {};
+  for (const [, y, m, d, name] of csv.matchAll(/^(\d{4})\/(\d{1,2})\/(\d{1,2}),([^\r\n]+)/gm)) {
+    holidays[dateStr(+y, +m, +d)] = name.trim();
+  }
+  // CSVでは振替休日も国民の休日も「休日」とだけ書かれる。日曜の祝日から続いていれば振替休日
+  for (const date of Object.keys(holidays).filter(d => holidays[d] === '休日')) {
+    let t = Date.parse(date), isSubstitute = false;
+    while (holidays[new Date(t -= 86400000).toISOString().slice(0, 10)]) {
+      if (new Date(t).getUTCDay() === 0) isSubstitute = true;
+    }
+    holidays[date] = isSubstitute ? '振替休日' : '国民の休日';
+  }
+  return Object.fromEntries(Object.entries(holidays).filter(([d]) => d >= HOLIDAY_FROM));
+}
+
 // ── メイン ──────────────────────────────────────────────────────────────────
 // 1会場の取得に失敗しても他会場の更新は止めず、その会場は前回のデータを残す
 async function orPrevious(venue, scrape) {
@@ -509,6 +545,7 @@ async function main() {
   console.log('=== 外苑前 スクレイパー ===\n');
   const t0 = Date.now();
 
+  const holidaysTask = scrapeHolidays();
   const all = (await Promise.all([
     orPrevious('jingu', scrapeJingu),
     orPrevious('mufg',  scrapeMUFG),
@@ -517,11 +554,13 @@ async function main() {
   ])).flat();
   all.sort((a, b) => a.date.localeCompare(b.date));
 
+  const holidays = await holidaysTask;
   const generated = new Date().toLocaleString('ja-JP');
   const js = `// 自動生成 — ${generated}
 // 青年館の2026年以前は index.html の MANUAL_EVENTS
 window.SCRAPED_EVENTS_UPDATED = "${generated}";
 window.SCRAPED_EVENTS = ${JSON.stringify(all, null, 2)};
+window.HOLIDAYS = ${JSON.stringify(holidays, null, 2)};
 `;
   fs.writeFileSync(OUT_FILE, js, 'utf8');
 
@@ -533,4 +572,4 @@ if (require.main === module) {
   main().catch(err => { console.error('エラー:', err.message); process.exit(1); });
 }
 
-module.exports = { parseMufgPage, parseMufgTime, scrapeMUFG, parseRugbyPage, scrapeChichibunomiya, parseSeinenPage, parseSeinenDates, findShowTime };
+module.exports = { parseMufgPage, parseMufgTime, scrapeMUFG, parseRugbyPage, scrapeChichibunomiya, parseSeinenPage, parseSeinenDates, findShowTime, parseHolidays };
