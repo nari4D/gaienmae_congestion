@@ -1,6 +1,6 @@
-// 自動生成 — 2027/1/1 11:50:22
+// 自動生成 — 2027/1/1 11:50:53
 // 青年館の2026年以前は index.html の MANUAL_EVENTS
-window.SCRAPED_EVENTS_UPDATED = "2027/1/1 11:50:22";
+window.SCRAPED_EVENTS_UPDATED = "2027/1/1 11:50:53";
 window.SCRAPED_EVENTS = [
   {
     "date": "2026-11-01",
