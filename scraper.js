@@ -106,85 +106,136 @@ function jinguDur(cat) {
 }
 
 // ── 国立競技場 (JNS-E HTML) ──────────────────────────────────────────────────
+// 試合・大会・公演は「カレンダー」タブ、場内企画などは「イベント」タブに載るため両方を取得する
+const MUFG_TABS = ['calendar', 'event'];
+const MUFG_FROM = '2027-01-01'; // これより前の国立競技場の予定は載せない
+
 async function scrapeMUFG() {
   const events = [];
+  const seen   = new Set();
   console.log('[国立競技場] HTML取得中...');
 
-  for (const { year, month } of targetMonths) {
-    const ym  = `${year}${pad(month)}`;
-    const url = `https://jns-e.com/event/page/${ym}/`;
+  // カレンダーを先に処理し、イベントタブ側の同日・同名の予定を重複として除く
+  for (const tab of MUFG_TABS) {
+    let tabCount = 0;
+    for (const { year, month } of targetMonths) {
+      if (dateStr(year, month, 31) < MUFG_FROM) continue;
+      const label = `${tab} ${year}/${pad(month)}`;
+      let html;
+      try { html = await fetchText(`https://jns-e.com/${tab}/page/${year}${pad(month)}/`); }
+      catch (e) { console.warn(`  ${label}: スキップ (${e.message})`); continue; }
 
-    let html;
-    try { html = await fetchText(url); }
-    catch (e) { console.warn(`  ${year}/${pad(month)}: スキップ (${e.message})`); continue; }
-
-    // /event/xxxx/ へのリンクを持つ <li><a> ブロックを抽出
-    const items = [...html.matchAll(/<li>\s*<a href="\/event\/[^"]+">[\s\S]*?<\/a>\s*<\/li>/g)];
-    let count = 0;
-
-    for (const item of items) {
-      const raw  = item[0];
-      const text = raw.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-
-      // タイトル (class="p-event-list__head" または <h3>)
-      const titleM = raw.match(/class="p-event-list__head"[^>]*>([\s\S]*?)<\/p>/)
-                  || raw.match(/<h3[^>]*>([\s\S]*?)<\/h3>/);
-      const title  = titleM ? titleM[1].replace(/<[^>]+>/g, '').trim() : '';
-      if (!title) continue;
-
-      const isSports = raw.includes('スポーツ');
-      const dur = isSports ? 2.0 : 2.5;
-
-      // 日付 (span or div, "MM/DD" or "YYYYMM/DD曜日")
-      const dateParts = [...raw.matchAll(/<(?:span|div) class="date">(?:\d{4})?(\d{2})\/(\d{2})[^<]*<\/(?:span|div)>/g)];
-      if (!dateParts.length) continue;
-
-      const dates = dateParts.map(dp => {
-        const mo = parseInt(dp[1]), da = parseInt(dp[2]);
-        const y = mo < month ? year + 1 : year; // 年またぎ対応
-        return { y, mo, da };
-      });
-
-      // 時刻: 日付別の個別指定 ("2026年4月25日(土)開場15:00 開演18:00")
-      const perDateRe = /(\d{4})年(\d{1,2})月(\d{1,2})日[^開場]*?開場(\d{1,2}[：:]\d{2})[^開演]*?開演(\d{1,2}[：:]\d{2})/g;
-      const perDates  = [...text.matchAll(perDateRe)];
-
-      if (perDates.length > 0) {
-        // 日付ごとの個別時刻 (例: TWICE)
-        for (const pd of perDates) {
-          const open = toH(pd[4]), start = toH(pd[5]);
-          if (open === null || start === null) continue;
-          if (!inTargetRange(parseInt(pd[1]), parseInt(pd[2]))) continue;
-          events.push({ date: dateStr(parseInt(pd[1]), parseInt(pd[2]), parseInt(pd[3])), venue: 'mufg', title, open, start, dur });
-          count++;
-        }
-      } else {
-        // 共通時刻パターン①: コンサート "開場15:30 開演17:30"
-        const concertM = text.match(/開場(\d{1,2}[：:]\d{2})\s*開演(\d{1,2}[：:]\d{2})/);
-        // 共通時刻パターン②: スポーツ "開始時間 19:30 キックオフ"
-        const sportsM  = !concertM && text.match(/開始時間\s+(\d{1,2}[：:]\d{2})/);
-
-        let open = null, start = null;
-        if (concertM) {
-          open  = toH(concertM[1]);
-          start = toH(concertM[2]);
-        } else if (sportsM) {
-          start = toH(sportsM[1]);
-          open  = start - 1.0; // 開場時間は公表なし→キックオフ1時間前と推定
-        }
-        // 時刻未掲載でも日付だけ登録 (start=null で表示)
-
-        for (const { y, mo, da } of dates) {
-          if (!inTargetRange(y, mo)) continue;
-          events.push({ date: dateStr(y, mo, da), venue: 'mufg', title, open, start, dur: start !== null ? dur : null });
-          count++;
-        }
+      let count = 0;
+      for (const ev of parseMufgPage(html, tab)) {
+        const [y, m] = ev.date.split('-').map(Number);
+        const key = `${ev.date}|${ev.title.normalize('NFKC').replace(/\s+/g, '')}`;
+        if (ev.date < MUFG_FROM || !inTargetRange(y, m) || seen.has(key)) continue;
+        seen.add(key);
+        events.push(ev);
+        count++;
       }
+      tabCount += count;
+      console.log(`  ${label}: ${count}件`);
     }
-    console.log(`  ${year}/${pad(month)}: ${count}件`);
+    if (tab === 'calendar' && tabCount === 0) {
+      console.warn('  警告: カレンダータブから1件も取得できませんでした (ページ構造の変更の可能性)');
+    }
   }
   console.log(`[国立競技場] 計${events.length}件`);
   return events;
+}
+
+function htmlToText(html) {
+  return html
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(parseInt(d)))
+    .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ').trim();
+}
+
+// 一覧ページ1枚分 → イベント配列 (両タブとも <li><a> の中に 日程/開始時間 の dt/dd を持つ)
+function parseMufgPage(html, tab) {
+  const events = [];
+  const itemRe = new RegExp(`<li[^>]*>\\s*<a href="/${tab}/[^"]+"[\\s\\S]*?</a>\\s*</li>`, 'g');
+
+  for (const [raw] of html.matchAll(itemRe)) {
+    const titleM = raw.match(/<p class="p-(?:event-list__head|schedule-calendar-list__title)"[^>]*>([\s\S]*?)<\/p>/);
+    const title  = titleM ? htmlToText(titleM[1]) : '';
+    if (!title) continue;
+
+    let schedule = '', timeText = '';
+    for (const [, dt, dd] of raw.matchAll(/<dt[^>]*>([\s\S]*?)<\/dt>\s*<dd[^>]*>([\s\S]*?)<\/dd>/g)) {
+      const name = htmlToText(dt);
+      if (name === '日程')     schedule = htmlToText(dd);
+      if (name === '開始時間') timeText = htmlToText(dd);
+    }
+
+    // "2026 10/10 土 2026 10/11 日"
+    let dates = [...schedule.matchAll(/(\d{4})\s*(\d{1,2})\/(\d{1,2})/g)]
+      .map(m => dateStr(+m[1], +m[2], +m[3]));
+    // カレンダーの2つの日付は開催期間の初日と最終日なので、間の日も埋める
+    if (tab === 'calendar' && dates.length === 2) dates = daysBetween(dates[0], dates[1]);
+
+    const baseDur = raw.includes('スポーツ') ? 2.0 : 2.5;
+    for (const date of new Set(dates)) {
+      events.push({ date, venue: 'mufg', title, ...parseMufgTime(timeText, date, baseDur) });
+    }
+  }
+  return events;
+}
+
+function daysBetween(from, to) {
+  const days = [];
+  for (let t = Date.parse(from); t <= Date.parse(to); t += 86400000) {
+    days.push(new Date(t).toISOString().slice(0, 10));
+  }
+  return days;
+}
+
+// 開始時間欄の自由記述 → { open, start, dur }。読み取れなければ全て null (時刻未掲載として表示)
+function parseMufgTime(text, date, baseDur) {
+  const none = { open: null, start: null, dur: null };
+  let t = text.normalize('NFKC');
+
+  // "11/28(土)開場15:30/開演17:30 11/29(日)開場15:00/開演17:00" のような日付別の指定
+  const marks = [...t.matchAll(/(?:\d{4}年)?(\d{1,2})(?:月(\d{1,2})日|\/(\d{1,2})(?!\d))(?:\([^)]*\))?/g)];
+  if (marks.length) {
+    const [, mo, da] = date.split('-').map(Number);
+    const i = marks.findIndex(m => +m[1] === mo && +(m[2] || m[3]) === da);
+    if (i < 0) return none;
+    t = t.slice(marks[i].index + marks[i][0].length, marks[i + 1]?.index);
+  }
+
+  // 時刻ごとに見出しを対応付ける。"開場 15:00" (前置き) と "19:00 キックオフ" (後置き) がある
+  const found = [...t.matchAll(/\d{1,2}:\d{2}/g)];
+  if (!found.length) return none;
+  const labelAfter = !/[^\s(\[・/]/.test(t.slice(0, found[0].index));
+  const times = found.map((m, i) => {
+    const end    = m.index + m[0].length;
+    const before = t.slice(i ? found[i - 1].index + found[i - 1][0].length : 0, m.index);
+    const after  = t.slice(end, found[i + 1]?.index);
+    return { h: toH(m[0]), label: labelAfter ? after : before, isRangeEnd: i > 0 && /^\s*[~〜\-–ー]\s*$/.test(before) };
+  }).filter(x => !x.isRangeEnd);
+
+  const isEntry = x => /開場|受付/.test(x.label);
+  const main    = times.filter(x => !isEntry(x) && /開演|キックオフ|競技開始|試合/.test(x.label));
+  const starts  = main.length ? main : times.filter(x => !isEntry(x));
+  const entry   = times.find(x => x.label.includes('開場')) || times.find(isEntry);
+
+  if (!starts.length) {
+    // 受付時刻だけの催しは受付開始を開始とみなす。開場時刻だけなら開始は未掲載のまま
+    const reception = times.find(x => x.label.includes('受付'));
+    return reception ? { open: reception.h, start: reception.h, dur: baseDur } : none;
+  }
+
+  const start = starts[0].h;
+  const last  = Math.max(...starts.map(x => x.h));
+  // 開場時刻の掲載がなければ1時間前と推定
+  const open  = entry && entry.h <= start ? entry.h : start - 1.0;
+  // 第2試合などがあれば最後の開始時刻から終了を推定
+  return { open, start, dur: last - start + baseDur };
 }
 
 // ── 秩父宮 (HTML リスト + 個別ページ) ──────────────────────────────────────
@@ -274,4 +325,8 @@ window.SCRAPED_EVENTS = ${JSON.stringify(all, null, 2)};
   console.log(`\n✓ ${all.length}件を events.js に書き出し (${sec}秒)`);
 }
 
-main().catch(err => { console.error('エラー:', err.message); process.exit(1); });
+if (require.main === module) {
+  main().catch(err => { console.error('エラー:', err.message); process.exit(1); });
+}
+
+module.exports = { parseMufgPage, parseMufgTime, scrapeMUFG };

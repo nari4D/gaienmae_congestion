@@ -443,22 +443,6 @@ window.SCRAPED_EVENTS = [
     "dur": 4
   },
   {
-    "date": "2026-10-16",
-    "venue": "mufg",
-    "title": "｢東京レガシースタジアム2026」開催！",
-    "open": null,
-    "start": null,
-    "dur": null
-  },
-  {
-    "date": "2026-10-16",
-    "venue": "mufg",
-    "title": "東京レガシーハーフマラソンEXPO 2026",
-    "open": null,
-    "start": null,
-    "dur": null
-  },
-  {
     "date": "2026-10-17",
     "venue": "jingu",
     "title": "東京六大学野球秋季リーグ戦",
@@ -467,36 +451,12 @@ window.SCRAPED_EVENTS = [
     "dur": 4
   },
   {
-    "date": "2026-10-17",
-    "venue": "mufg",
-    "title": "東京レガシーハーフマラソンEXPO 2026",
-    "open": null,
-    "start": null,
-    "dur": null
-  },
-  {
     "date": "2026-10-18",
     "venue": "jingu",
     "title": "東京六大学野球秋季リーグ戦",
     "open": 10.5,
     "start": 11,
     "dur": 4
-  },
-  {
-    "date": "2026-10-18",
-    "venue": "mufg",
-    "title": "｢東京レガシースタジアム2026」開催！",
-    "open": null,
-    "start": null,
-    "dur": null
-  },
-  {
-    "date": "2026-10-18",
-    "venue": "mufg",
-    "title": "｢東京レガシーハーフマラソン2026」YouTubeライブ配信決定！",
-    "open": null,
-    "start": null,
-    "dur": null
   },
   {
     "date": "2026-10-19",
@@ -505,14 +465,6 @@ window.SCRAPED_EVENTS = [
     "open": 12.5,
     "start": 13,
     "dur": 4
-  },
-  {
-    "date": "2026-10-19",
-    "venue": "mufg",
-    "title": "【10月19日開催】KOKURiTSU NEXT CLEAN ACTION",
-    "open": 9,
-    "start": 10,
-    "dur": 2.5
   },
   {
     "date": "2026-10-20",
@@ -529,22 +481,6 @@ window.SCRAPED_EVENTS = [
     "open": 8.5,
     "start": 9,
     "dur": 4
-  },
-  {
-    "date": "2026-10-21",
-    "venue": "mufg",
-    "title": "10/21東京V戦 「刀剣乱舞ONLINEｘＪリーグ」コラボイベント開催のお知らせ",
-    "open": null,
-    "start": null,
-    "dur": null
-  },
-  {
-    "date": "2026-10-21",
-    "venue": "mufg",
-    "title": "10/21 東京V戦にて、色が変わるアルミタンブラーを来場者へプレゼント！",
-    "open": null,
-    "start": null,
-    "dur": null
   },
   {
     "date": "2026-10-22",
@@ -673,14 +609,6 @@ window.SCRAPED_EVENTS = [
     "open": 12.5,
     "start": 13,
     "dur": 4
-  },
-  {
-    "date": "2026-11-08",
-    "venue": "mufg",
-    "title": "モバイルオーダー限定！生ビールが半額の500円！",
-    "open": null,
-    "start": null,
-    "dur": null
   },
   {
     "date": "2026-11-08",
@@ -913,5 +841,213 @@ window.SCRAPED_EVENTS = [
     "open": 8.25,
     "start": 8.75,
     "dur": 1.5
+  },
+  {
+    "date": "2027-01-01",
+    "venue": "mufg",
+    "title": "天皇杯 JFA 第106回全日本サッカー選手権大会 決勝",
+    "open": 12.75,
+    "start": 13.75,
+    "dur": 2
+  },
+  {
+    "date": "2027-01-01",
+    "venue": "mufg",
+    "title": "皇后杯 JFA 第48回全日本女子サッカー選手権大会 決勝",
+    "open": 9.083333333333334,
+    "start": 10.083333333333334,
+    "dur": 2
+  },
+  {
+    "date": "2027-01-02",
+    "venue": "mufg",
+    "title": "第63回全国大学ラグビーフットボール選手権大会 準決勝",
+    "open": 11.366666666666667,
+    "start": 12.366666666666667,
+    "dur": 4.333333333333332
+  },
+  {
+    "date": "2027-01-09",
+    "venue": "mufg",
+    "title": "第105回全国高校サッカー選手権大会 準決勝",
+    "open": 11.083333333333334,
+    "start": 12.083333333333334,
+    "dur": 4.25
+  },
+  {
+    "date": "2027-01-10",
+    "venue": "mufg",
+    "title": "第63回全国大学ラグビーフットボール選手権大会 決勝",
+    "open": 12.266666666666667,
+    "start": 13.266666666666667,
+    "dur": 2
+  },
+  {
+    "date": "2027-01-11",
+    "venue": "mufg",
+    "title": "第105回全国高校サッカー選手権大会 決勝",
+    "open": 13.083333333333334,
+    "start": 14.083333333333334,
+    "dur": 2
+  },
+  {
+    "date": "2027-01-16",
+    "venue": "mufg",
+    "title": "一般社団法人MDRT日本会主催 第6回チャリティー・リレーマラソン at MUFGスタジアム（国立競技場）",
+    "open": 9.5,
+    "start": 10.5,
+    "dur": 2
+  },
+  {
+    "date": "2027-01-17",
+    "venue": "mufg",
+    "title": "FITチャリティ・ラン2026",
+    "open": 8.75,
+    "start": 9.75,
+    "dur": 2
+  },
+  {
+    "date": "2027-01-22",
+    "venue": "mufg",
+    "title": "NTTジャパンラグビー リーグワン 2026-27 ディビジョン1 第6節 浦安D-Rocks vs コベルコ神戸スティーラーズ",
+    "open": 18,
+    "start": 19,
+    "dur": 2
+  },
+  {
+    "date": "2027-01-31",
+    "venue": "mufg",
+    "title": "第24回新宿シティハーフマラソン・区民健康マラソン",
+    "open": 7.5,
+    "start": 8.5,
+    "dur": 4.75
+  },
+  {
+    "date": "2027-02-07",
+    "venue": "mufg",
+    "title": "“安心エントリー for ランナー” PRESENTS MUFGスタジアム（国立競技場）リレーマラソン",
+    "open": 11.25,
+    "start": 13,
+    "dur": 2
+  },
+  {
+    "date": "2027-02-11",
+    "venue": "mufg",
+    "title": "第44回JBMAユニファイドラン",
+    "open": 9.5,
+    "start": 11,
+    "dur": 2
+  },
+  {
+    "date": "2027-02-14",
+    "venue": "mufg",
+    "title": "２０２６／２７明治安田Ｊ１リーグ「MUFG THE国立DAY」第21節：東京ヴェルディ vs 浦和レッズ",
+    "open": null,
+    "start": null,
+    "dur": null
+  },
+  {
+    "date": "2027-02-20",
+    "venue": "mufg",
+    "title": "２０２６／２７明治安田Ｊ１リーグ「MUFG THE国立DAY」第22節：FC東京 vs V・ファーレン長崎",
+    "open": null,
+    "start": null,
+    "dur": null
+  },
+  {
+    "date": "2027-02-27",
+    "venue": "mufg",
+    "title": "２０２６／２７明治安田Ｊ１リーグ「MUFG THE国立DAY」第23節：川崎フロンターレ vs FC町田ゼルビア",
+    "open": null,
+    "start": null,
+    "dur": null
+  },
+  {
+    "date": "2027-02-27",
+    "venue": "mufg",
+    "title": "２０２６／２７明治安田Ｊ３リーグ「MUFG THE国立DAY」第24節：福島ユナイテッドＦＣ vs ツエーゲン金沢",
+    "open": null,
+    "start": null,
+    "dur": null
+  },
+  {
+    "date": "2027-03-06",
+    "venue": "mufg",
+    "title": "２０２６／２７明治安田Ｊ１リーグ「MUFG THE国立DAY」第24節：東京ヴェルディ vs 横浜F・マリノス",
+    "open": null,
+    "start": null,
+    "dur": null
+  },
+  {
+    "date": "2027-03-14",
+    "venue": "mufg",
+    "title": "２０２６／２７明治安田Ｊ１リーグ「MUFG THE国立DAY」第26節：ジェフユナイテッド千葉 vs 浦和レッズ",
+    "open": null,
+    "start": null,
+    "dur": null
+  },
+  {
+    "date": "2027-03-21",
+    "venue": "mufg",
+    "title": "２０２６／２７明治安田Ｊ１リーグ「MUFG THE国立DAY」第27節：清水エスパルス vs 鹿島アントラーズ",
+    "open": null,
+    "start": null,
+    "dur": null
+  },
+  {
+    "date": "2027-04-08",
+    "venue": "mufg",
+    "title": "BTS WORLD TOUR 'ARIRANG' IN JAPAN",
+    "open": 15,
+    "start": 18,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-04-10",
+    "venue": "mufg",
+    "title": "BTS WORLD TOUR 'ARIRANG' IN JAPAN",
+    "open": 15,
+    "start": 18,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-04-11",
+    "venue": "mufg",
+    "title": "BTS WORLD TOUR 'ARIRANG' IN JAPAN",
+    "open": 15,
+    "start": 18,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-04-24",
+    "venue": "mufg",
+    "title": "BTS WORLD TOUR 'ARIRANG' IN JAPAN",
+    "open": 15,
+    "start": 18,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-04-25",
+    "venue": "mufg",
+    "title": "BTS WORLD TOUR 'ARIRANG' IN JAPAN",
+    "open": 15,
+    "start": 18,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-04-27",
+    "venue": "mufg",
+    "title": "BTS WORLD TOUR 'ARIRANG' IN JAPAN",
+    "open": 15,
+    "start": 18,
+    "dur": 2.5
+  },
+  {
+    "date": "2027-04-28",
+    "venue": "mufg",
+    "title": "BTS WORLD TOUR 'ARIRANG' IN JAPAN",
+    "open": 13,
+    "start": 16,
+    "dur": 2.5
   }
 ];
