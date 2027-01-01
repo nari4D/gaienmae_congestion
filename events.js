@@ -541,10 +541,18 @@ window.SCRAPED_EVENTS = [
   {
     "date": "2026-11-01",
     "venue": "rugby",
-    "title": "関東大学ラグビー対抗戦帝京大学 vs 早稲田大学明治大学 vs 慶應義塾大学",
-    "open": 10.5,
+    "title": "関東大学ラグビー対抗戦 帝京大学 vs 早稲田大学",
+    "open": 11,
     "start": 11.5,
-    "dur": 4.5
+    "dur": 2
+  },
+  {
+    "date": "2026-11-01",
+    "venue": "rugby",
+    "title": "関東大学ラグビー対抗戦 明治大学 vs 慶應義塾大学",
+    "open": 13.5,
+    "start": 14,
+    "dur": 2
   },
   {
     "date": "2026-11-02",
@@ -568,7 +576,7 @@ window.SCRAPED_EVENTS = [
     "title": "第3回7人制デフラグビー世界大会",
     "open": 9.5,
     "start": 10,
-    "dur": 2
+    "dur": 6
   },
   {
     "date": "2026-11-04",
@@ -613,10 +621,18 @@ window.SCRAPED_EVENTS = [
   {
     "date": "2026-11-08",
     "venue": "rugby",
-    "title": "全国高等学校ラグビーフットボール大会 東京都予選【決勝】",
-    "open": 10.5,
+    "title": "全国高等学校ラグビーフットボール大会 東京都予選【決勝】第一試合",
+    "open": 11,
     "start": 11.5,
-    "dur": 3.833333333333334
+    "dur": 2
+  },
+  {
+    "date": "2026-11-08",
+    "venue": "rugby",
+    "title": "全国高等学校ラグビーフットボール大会 東京都予選【決勝】第二試合",
+    "open": 12.833333333333334,
+    "start": 13.333333333333334,
+    "dur": 2
   },
   {
     "date": "2026-11-09",
@@ -677,7 +693,7 @@ window.SCRAPED_EVENTS = [
   {
     "date": "2026-11-14",
     "venue": "rugby",
-    "title": "秩父宮みなとラグビーまつり2026東京サントリーサンゴリアス vs チーフス",
+    "title": "秩父宮みなとラグビーまつり2026 東京サントリーサンゴリアス vs チーフス",
     "open": 12,
     "start": 14,
     "dur": 2
@@ -685,10 +701,18 @@ window.SCRAPED_EVENTS = [
   {
     "date": "2026-11-15",
     "venue": "rugby",
-    "title": "トップイーストリーグJR東日本レールウェイズ vs 大塚刷毛製造 BRUSHES日立Sun Nexus茨城 vs 富士フイルムBIグリーンエルクス",
+    "title": "トップイーストリーグ JR東日本レールウェイズ vs 大塚刷毛製造 BRUSHES",
     "open": 10.5,
     "start": 11.5,
-    "dur": 4.5
+    "dur": 2
+  },
+  {
+    "date": "2026-11-15",
+    "venue": "rugby",
+    "title": "トップイーストリーグ 日立Sun Nexus茨城 vs 富士フイルムBIグリーンエルクス",
+    "open": 13.5,
+    "start": 14,
+    "dur": 2
   },
   {
     "date": "2026-11-19",
@@ -725,10 +749,10 @@ window.SCRAPED_EVENTS = [
   {
     "date": "2026-11-22",
     "venue": "rugby",
-    "title": "関東大学ラグビー対抗戦帝京大学 vs 明治大学",
+    "title": "関東大学ラグビー対抗戦 帝京大学 vs 明治大学",
     "open": 12,
     "start": 13,
-    "dur": 6
+    "dur": 2
   },
   {
     "date": "2026-11-23",
@@ -741,10 +765,10 @@ window.SCRAPED_EVENTS = [
   {
     "date": "2026-11-23",
     "venue": "rugby",
-    "title": "関東大学ラグビー対抗戦慶應義塾大学 vs 早稲田大学",
+    "title": "関東大学ラグビー対抗戦 慶應義塾大学 vs 早稲田大学",
     "open": 12,
     "start": 14,
-    "dur": 6
+    "dur": 2
   },
   {
     "date": "2026-11-24",
@@ -765,40 +789,56 @@ window.SCRAPED_EVENTS = [
   {
     "date": "2026-11-29",
     "venue": "rugby",
-    "title": "関東大学ラグビーリーグ戦関東学院大学 vs 流通経済大学東海大学 vs 東洋大学",
+    "title": "関東大学ラグビーリーグ戦 関東学院大学 vs 流通経済大学",
     "open": 10.5,
     "start": 11.5,
-    "dur": 4.5
+    "dur": 2
+  },
+  {
+    "date": "2026-11-29",
+    "venue": "rugby",
+    "title": "関東大学ラグビーリーグ戦 東海大学 vs 東洋大学",
+    "open": 10.5,
+    "start": 14,
+    "dur": 2
   },
   {
     "date": "2026-12-05",
     "venue": "rugby",
-    "title": "トップイーストリーグ明治安田ホーリーズ vs クリーンファイターズ山梨横河武蔵野アトラスターズ vs 東京ガス ブルーフレイムス",
+    "title": "トップイーストリーグ 明治安田ホーリーズ vs クリーンファイターズ山梨",
     "open": 10.5,
     "start": 11.5,
-    "dur": 4.5
+    "dur": 2
+  },
+  {
+    "date": "2026-12-05",
+    "venue": "rugby",
+    "title": "トップイーストリーグ 横河武蔵野アトラスターズ vs 東京ガス ブルーフレイムス",
+    "open": 10.5,
+    "start": 14,
+    "dur": 2
   },
   {
     "date": "2026-12-12",
     "venue": "rugby",
-    "title": "NTTジャパンラグビー リーグワン 2026-27 DIVISION.1 第1節東京SG vs BR東京",
-    "open": 14.583333333333334,
+    "title": "NTTジャパンラグビー リーグワン 2026-27 DIVISION.1 第1節 東京SG vs BR東京",
+    "open": 13,
     "start": 15.083333333333334,
     "dur": 2
   },
   {
     "date": "2026-12-13",
     "venue": "rugby",
-    "title": "NTTジャパンラグビー リーグワン 2026-27 DIVISION.1 第1節S東京ベイ vs 静岡BR",
-    "open": 14,
+    "title": "NTTジャパンラグビー リーグワン 2026-27 DIVISION.1 第1節 S東京ベイ vs 静岡BR",
+    "open": 12.5,
     "start": 14.5,
     "dur": 2
   },
   {
     "date": "2026-12-19",
     "venue": "rugby",
-    "title": "NTTジャパンラグビー リーグワン 2026-27 DIVISION.1 第2節B武蔵 vs 埼玉WK",
-    "open": 14,
+    "title": "NTTジャパンラグビー リーグワン 2026-27 DIVISION.1 第2節 B武蔵 vs 埼玉WK",
+    "open": 12,
     "start": 14.5,
     "dur": 2
   },
@@ -813,7 +853,7 @@ window.SCRAPED_EVENTS = [
   {
     "date": "2026-12-26",
     "venue": "rugby",
-    "title": "NTTジャパンラグビー リーグワン 2026-27 DIVISION.1 第3節S東京ベイ vs 浦安DR",
+    "title": "NTTジャパンラグビー リーグワン 2026-27 DIVISION.1 第3節 S東京ベイ vs 浦安DR",
     "open": 14,
     "start": 14.5,
     "dur": 2
@@ -875,6 +915,14 @@ window.SCRAPED_EVENTS = [
     "dur": 4.25
   },
   {
+    "date": "2027-01-09",
+    "venue": "rugby",
+    "title": "NTTジャパンラグビー リーグワン 2026-27 DIVISION.1 第4節 浦安DR vs BR東京",
+    "open": 10.5,
+    "start": 12,
+    "dur": 2
+  },
+  {
     "date": "2027-01-10",
     "venue": "mufg",
     "title": "第63回全国大学ラグビーフットボール選手権大会 決勝",
@@ -899,6 +947,14 @@ window.SCRAPED_EVENTS = [
     "dur": 2
   },
   {
+    "date": "2027-01-16",
+    "venue": "rugby",
+    "title": "NTTジャパンラグビー リーグワン 2026-27 DIVISION.1 第5節 東京SG vs 埼玉WK",
+    "open": 12.5,
+    "start": 14.5,
+    "dur": 2
+  },
+  {
     "date": "2027-01-17",
     "venue": "mufg",
     "title": "FITチャリティ・ラン2026",
@@ -912,6 +968,14 @@ window.SCRAPED_EVENTS = [
     "title": "NTTジャパンラグビー リーグワン 2026-27 ディビジョン1 第6節 浦安D-Rocks vs コベルコ神戸スティーラーズ",
     "open": 18,
     "start": 19,
+    "dur": 2
+  },
+  {
+    "date": "2027-01-24",
+    "venue": "rugby",
+    "title": "NTTジャパンラグビー リーグワン 2026-27 DIVISION.1 第6節 B武蔵 vs 静岡BR",
+    "open": 14,
+    "start": 14.5,
     "dur": 2
   },
   {
@@ -939,6 +1003,14 @@ window.SCRAPED_EVENTS = [
     "dur": 2
   },
   {
+    "date": "2027-02-13",
+    "venue": "rugby",
+    "title": "NTTジャパンラグビー リーグワン 2026-27 DIVISION.1 第8節 横浜E vs BR東京",
+    "open": null,
+    "start": null,
+    "dur": null
+  },
+  {
     "date": "2027-02-14",
     "venue": "mufg",
     "title": "２０２６／２７明治安田Ｊ１リーグ「MUFG THE国立DAY」第21節：東京ヴェルディ vs 浦和レッズ",
@@ -950,6 +1022,14 @@ window.SCRAPED_EVENTS = [
     "date": "2027-02-20",
     "venue": "mufg",
     "title": "２０２６／２７明治安田Ｊ１リーグ「MUFG THE国立DAY」第22節：FC東京 vs V・ファーレン長崎",
+    "open": null,
+    "start": null,
+    "dur": null
+  },
+  {
+    "date": "2027-02-21",
+    "venue": "rugby",
+    "title": "NTTジャパンラグビー リーグワン 2026-27 DIVISION.1 第9節 相模原DB vs 神戸S",
     "open": null,
     "start": null,
     "dur": null
@@ -971,9 +1051,33 @@ window.SCRAPED_EVENTS = [
     "dur": null
   },
   {
+    "date": "2027-02-27",
+    "venue": "rugby",
+    "title": "NTTジャパンラグビー リーグワン 2026-27 DIVISION.1 第10節 BR東京 vs 埼玉WK",
+    "open": null,
+    "start": null,
+    "dur": null
+  },
+  {
     "date": "2027-03-06",
     "venue": "mufg",
     "title": "２０２６／２７明治安田Ｊ１リーグ「MUFG THE国立DAY」第24節：東京ヴェルディ vs 横浜F・マリノス",
+    "open": null,
+    "start": null,
+    "dur": null
+  },
+  {
+    "date": "2027-03-12",
+    "venue": "rugby",
+    "title": "NTTジャパンラグビー リーグワン 2026-27 DIVISION.1 第11節 浦安DR vs 横浜E",
+    "open": null,
+    "start": null,
+    "dur": null
+  },
+  {
+    "date": "2027-03-13",
+    "venue": "rugby",
+    "title": "NTTジャパンラグビー リーグワン 2026-27 DIVISION.1 第11節 B武蔵 vs 神戸S",
     "open": null,
     "start": null,
     "dur": null
@@ -987,9 +1091,41 @@ window.SCRAPED_EVENTS = [
     "dur": null
   },
   {
+    "date": "2027-03-20",
+    "venue": "rugby",
+    "title": "NTTジャパンラグビー リーグワン 2026-27 DIVISION.1 第12節 横浜E vs S東京ベイ",
+    "open": null,
+    "start": null,
+    "dur": null
+  },
+  {
     "date": "2027-03-21",
     "venue": "mufg",
     "title": "２０２６／２７明治安田Ｊ１リーグ「MUFG THE国立DAY」第27節：清水エスパルス vs 鹿島アントラーズ",
+    "open": null,
+    "start": null,
+    "dur": null
+  },
+  {
+    "date": "2027-03-21",
+    "venue": "rugby",
+    "title": "NTTジャパンラグビー リーグワン 2026-27 DIVISION.1 第12節 BR東京 vs 静岡BR",
+    "open": null,
+    "start": null,
+    "dur": null
+  },
+  {
+    "date": "2027-03-27",
+    "venue": "rugby",
+    "title": "NTTジャパンラグビー リーグワン 2026-27 DIVISION.1 第13節 浦安DR vs 埼玉WK",
+    "open": null,
+    "start": null,
+    "dur": null
+  },
+  {
+    "date": "2027-03-28",
+    "venue": "rugby",
+    "title": "NTTジャパンラグビー リーグワン 2026-27 DIVISION.1 第13節 BR東京 vs 横浜E",
     "open": null,
     "start": null,
     "dur": null
