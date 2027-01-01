@@ -1,535 +1,7 @@
-// 自動生成 — 2026/11/9 18:00:03
+// 自動生成 — 2027/1/1 11:34:55
 // 青年館は手動管理 (index.html の MANUAL_EVENTS)
-window.SCRAPED_EVENTS_UPDATED = "2026/11/9 18:00:03";
+window.SCRAPED_EVENTS_UPDATED = "2027/1/1 11:34:55";
 window.SCRAPED_EVENTS = [
-  {
-    "date": "2026-09-01",
-    "venue": "jingu",
-    "title": "東京ヤクルト vs 阪神",
-    "open": 17,
-    "start": 18,
-    "dur": 3
-  },
-  {
-    "date": "2026-09-02",
-    "venue": "jingu",
-    "title": "東京ヤクルト vs 阪神",
-    "open": 17,
-    "start": 18,
-    "dur": 3
-  },
-  {
-    "date": "2026-09-03",
-    "venue": "jingu",
-    "title": "東京ヤクルト vs 阪神",
-    "open": 17,
-    "start": 18,
-    "dur": 3
-  },
-  {
-    "date": "2026-09-04",
-    "venue": "jingu",
-    "title": "東京ヤクルト vs 中日",
-    "open": 17,
-    "start": 18,
-    "dur": 3
-  },
-  {
-    "date": "2026-09-05",
-    "venue": "jingu",
-    "title": "東京ヤクルト vs 中日",
-    "open": 17,
-    "start": 18,
-    "dur": 3
-  },
-  {
-    "date": "2026-09-06",
-    "venue": "jingu",
-    "title": "東京ヤクルト vs 中日",
-    "open": 16,
-    "start": 17,
-    "dur": 3
-  },
-  {
-    "date": "2026-09-07",
-    "venue": "jingu",
-    "title": "東都大学野球秋季リーグ戦",
-    "open": 8.5,
-    "start": 9,
-    "dur": 4
-  },
-  {
-    "date": "2026-09-08",
-    "venue": "jingu",
-    "title": "東都大学野球秋季リーグ戦",
-    "open": 8.5,
-    "start": 9,
-    "dur": 4
-  },
-  {
-    "date": "2026-09-09",
-    "venue": "jingu",
-    "title": "東都大学野球秋季リーグ戦",
-    "open": 8.5,
-    "start": 9,
-    "dur": 4
-  },
-  {
-    "date": "2026-09-09",
-    "venue": "jingu",
-    "title": "JINGU STADIUM NIGHT YOGA",
-    "open": 19,
-    "start": 19.5,
-    "dur": 1.5
-  },
-  {
-    "date": "2026-09-10",
-    "venue": "jingu",
-    "title": "東都大学野球秋季リーグ戦",
-    "open": 8.5,
-    "start": 9,
-    "dur": 4
-  },
-  {
-    "date": "2026-09-10",
-    "venue": "jingu",
-    "title": "JINGU STADIUM NIGHT YOGA",
-    "open": 19,
-    "start": 19.5,
-    "dur": 1.5
-  },
-  {
-    "date": "2026-09-11",
-    "venue": "jingu",
-    "title": "第16回全日本大学女子硬式野球選手権大会",
-    "open": 17.5,
-    "start": 18,
-    "dur": 1.5
-  },
-  {
-    "date": "2026-09-12",
-    "venue": "jingu",
-    "title": "東京六大学野球秋季リーグ戦",
-    "open": 10.5,
-    "start": 11,
-    "dur": 4
-  },
-  {
-    "date": "2026-09-13",
-    "venue": "jingu",
-    "title": "東京ヤクルト vs 広島",
-    "open": 17,
-    "start": 18,
-    "dur": 3
-  },
-  {
-    "date": "2026-09-13",
-    "venue": "jingu",
-    "title": "東京六大学野球秋季リーグ戦",
-    "open": 9.5,
-    "start": 10,
-    "dur": 4
-  },
-  {
-    "date": "2026-09-14",
-    "venue": "jingu",
-    "title": "東京ヤクルト vs 広島",
-    "open": 17,
-    "start": 18,
-    "dur": 3
-  },
-  {
-    "date": "2026-09-14",
-    "venue": "jingu",
-    "title": "東京六大学野球秋季リーグ戦",
-    "open": 11.5,
-    "start": 12,
-    "dur": 4
-  },
-  {
-    "date": "2026-09-15",
-    "venue": "jingu",
-    "title": "東京ヤクルト vs 広島",
-    "open": 17,
-    "start": 18,
-    "dur": 3
-  },
-  {
-    "date": "2026-09-16",
-    "venue": "jingu",
-    "title": "東都大学野球秋季リーグ戦",
-    "open": 8.5,
-    "start": 9,
-    "dur": 4
-  },
-  {
-    "date": "2026-09-17",
-    "venue": "jingu",
-    "title": "東京ヤクルト vs 横浜DeNA",
-    "open": 17,
-    "start": 18,
-    "dur": 3
-  },
-  {
-    "date": "2026-09-18",
-    "venue": "jingu",
-    "title": "東都大学野球秋季リーグ戦",
-    "open": 8.5,
-    "start": 9,
-    "dur": 4
-  },
-  {
-    "date": "2026-09-19",
-    "venue": "jingu",
-    "title": "東京六大学野球秋季リーグ戦",
-    "open": 10.5,
-    "start": 11,
-    "dur": 4
-  },
-  {
-    "date": "2026-09-19",
-    "venue": "jingu",
-    "title": "JINGU STADIUM NIGHT YOGA",
-    "open": 19,
-    "start": 19.5,
-    "dur": 1.5
-  },
-  {
-    "date": "2026-09-20",
-    "venue": "jingu",
-    "title": "東京六大学野球秋季リーグ戦",
-    "open": 10.5,
-    "start": 11,
-    "dur": 4
-  },
-  {
-    "date": "2026-09-21",
-    "venue": "jingu",
-    "title": "東京六大学野球秋季リーグ戦",
-    "open": 10.5,
-    "start": 11,
-    "dur": 4
-  },
-  {
-    "date": "2026-09-22",
-    "venue": "jingu",
-    "title": "東京ヤクルト vs 阪神",
-    "open": 17,
-    "start": 18,
-    "dur": 3
-  },
-  {
-    "date": "2026-09-22",
-    "venue": "jingu",
-    "title": "東京六大学野球秋季リーグ戦",
-    "open": 9.5,
-    "start": 10,
-    "dur": 4
-  },
-  {
-    "date": "2026-09-23",
-    "venue": "jingu",
-    "title": "東京ヤクルト vs 阪神",
-    "open": 13,
-    "start": 14,
-    "dur": 3
-  },
-  {
-    "date": "2026-09-24",
-    "venue": "jingu",
-    "title": "東都大学野球秋季リーグ戦",
-    "open": 8.5,
-    "start": 9,
-    "dur": 4
-  },
-  {
-    "date": "2026-09-25",
-    "venue": "jingu",
-    "title": "東京ヤクルト vs 中日",
-    "open": 17,
-    "start": 18,
-    "dur": 3
-  },
-  {
-    "date": "2026-09-25",
-    "venue": "jingu",
-    "title": "東都大学野球秋季リーグ戦",
-    "open": 8.5,
-    "start": 9,
-    "dur": 4
-  },
-  {
-    "date": "2026-09-26",
-    "venue": "jingu",
-    "title": "東京ヤクルト vs 中日",
-    "open": 17,
-    "start": 18,
-    "dur": 3
-  },
-  {
-    "date": "2026-09-26",
-    "venue": "jingu",
-    "title": "東京六大学野球秋季リーグ戦",
-    "open": 9.5,
-    "start": 10,
-    "dur": 4
-  },
-  {
-    "date": "2026-09-27",
-    "venue": "jingu",
-    "title": "東京六大学野球秋季リーグ戦",
-    "open": 10.5,
-    "start": 11,
-    "dur": 4
-  },
-  {
-    "date": "2026-09-28",
-    "venue": "jingu",
-    "title": "東京六大学野球秋季リーグ戦",
-    "open": 10.5,
-    "start": 11,
-    "dur": 4
-  },
-  {
-    "date": "2026-09-29",
-    "venue": "jingu",
-    "title": "東京六大学野球秋季リーグ戦",
-    "open": 10.5,
-    "start": 11,
-    "dur": 4
-  },
-  {
-    "date": "2026-09-30",
-    "venue": "jingu",
-    "title": "東京六大学野球秋季リーグ戦",
-    "open": 10.5,
-    "start": 11,
-    "dur": 4
-  },
-  {
-    "date": "2026-10-01",
-    "venue": "jingu",
-    "title": "東都大学野球秋季リーグ戦",
-    "open": 8.5,
-    "start": 9,
-    "dur": 4
-  },
-  {
-    "date": "2026-10-02",
-    "venue": "jingu",
-    "title": "東京ヤクルト vs 巨人",
-    "open": 17,
-    "start": 18,
-    "dur": 3
-  },
-  {
-    "date": "2026-10-02",
-    "venue": "jingu",
-    "title": "東都大学野球秋季リーグ戦",
-    "open": 8.5,
-    "start": 9,
-    "dur": 4
-  },
-  {
-    "date": "2026-10-03",
-    "venue": "jingu",
-    "title": "東京ヤクルト vs 中日",
-    "open": 17,
-    "start": 18,
-    "dur": 3
-  },
-  {
-    "date": "2026-10-03",
-    "venue": "jingu",
-    "title": "東京六大学野球秋季リーグ戦",
-    "open": 9.5,
-    "start": 10,
-    "dur": 4
-  },
-  {
-    "date": "2026-10-04",
-    "venue": "jingu",
-    "title": "東京ヤクルト vs 広島",
-    "open": 17,
-    "start": 18,
-    "dur": 3
-  },
-  {
-    "date": "2026-10-04",
-    "venue": "jingu",
-    "title": "東京六大学野球秋季リーグ戦",
-    "open": 9.5,
-    "start": 10,
-    "dur": 4
-  },
-  {
-    "date": "2026-10-05",
-    "venue": "jingu",
-    "title": "東京六大学野球秋季リーグ戦",
-    "open": 12.5,
-    "start": 13,
-    "dur": 4
-  },
-  {
-    "date": "2026-10-06",
-    "venue": "jingu",
-    "title": "東京六大学野球秋季リーグ戦",
-    "open": 12.5,
-    "start": 13,
-    "dur": 4
-  },
-  {
-    "date": "2026-10-07",
-    "venue": "jingu",
-    "title": "東京六大学野球秋季リーグ戦",
-    "open": 12.5,
-    "start": 13,
-    "dur": 4
-  },
-  {
-    "date": "2026-10-08",
-    "venue": "jingu",
-    "title": "東都大学野球秋季リーグ戦",
-    "open": 9.5,
-    "start": 10,
-    "dur": 4
-  },
-  {
-    "date": "2026-10-09",
-    "venue": "jingu",
-    "title": "東都大学野球秋季リーグ戦",
-    "open": 11.5,
-    "start": 12,
-    "dur": 4
-  },
-  {
-    "date": "2026-10-10",
-    "venue": "jingu",
-    "title": "東京六大学野球秋季リーグ戦",
-    "open": 10.5,
-    "start": 11,
-    "dur": 4
-  },
-  {
-    "date": "2026-10-11",
-    "venue": "jingu",
-    "title": "東京六大学野球秋季リーグ戦",
-    "open": 10.5,
-    "start": 11,
-    "dur": 4
-  },
-  {
-    "date": "2026-10-13",
-    "venue": "jingu",
-    "title": "東都大学野球秋季リーグ戦",
-    "open": 8.5,
-    "start": 9,
-    "dur": 4
-  },
-  {
-    "date": "2026-10-14",
-    "venue": "jingu",
-    "title": "東都大学野球秋季リーグ戦",
-    "open": 8.5,
-    "start": 9,
-    "dur": 4
-  },
-  {
-    "date": "2026-10-15",
-    "venue": "jingu",
-    "title": "東都大学野球秋季リーグ戦",
-    "open": 11.5,
-    "start": 12,
-    "dur": 4
-  },
-  {
-    "date": "2026-10-17",
-    "venue": "jingu",
-    "title": "東京六大学野球秋季リーグ戦",
-    "open": 10.5,
-    "start": 11,
-    "dur": 4
-  },
-  {
-    "date": "2026-10-18",
-    "venue": "jingu",
-    "title": "東京六大学野球秋季リーグ戦",
-    "open": 10.5,
-    "start": 11,
-    "dur": 4
-  },
-  {
-    "date": "2026-10-19",
-    "venue": "jingu",
-    "title": "東京六大学野球春季リーグ戦",
-    "open": 12.5,
-    "start": 13,
-    "dur": 4
-  },
-  {
-    "date": "2026-10-20",
-    "venue": "jingu",
-    "title": "東都大学野球秋季リーグ戦",
-    "open": 8.5,
-    "start": 9,
-    "dur": 4
-  },
-  {
-    "date": "2026-10-21",
-    "venue": "jingu",
-    "title": "東都大学野球秋季リーグ戦",
-    "open": 8.5,
-    "start": 9,
-    "dur": 4
-  },
-  {
-    "date": "2026-10-22",
-    "venue": "jingu",
-    "title": "東都大学野球秋季リーグ戦",
-    "open": 9.5,
-    "start": 10,
-    "dur": 4
-  },
-  {
-    "date": "2026-10-24",
-    "venue": "jingu",
-    "title": "東京六大学野球秋季リーグ戦",
-    "open": 12.5,
-    "start": 13,
-    "dur": 4
-  },
-  {
-    "date": "2026-10-25",
-    "venue": "jingu",
-    "title": "東京六大学野球秋季リーグ戦",
-    "open": 12.5,
-    "start": 13,
-    "dur": 4
-  },
-  {
-    "date": "2026-10-26",
-    "venue": "jingu",
-    "title": "東京六大学野球秋季リーグ戦",
-    "open": 12.5,
-    "start": 13,
-    "dur": 4
-  },
-  {
-    "date": "2026-10-27",
-    "venue": "jingu",
-    "title": "東京六大学野球秋季リーグ戦",
-    "open": 12.5,
-    "start": 13,
-    "dur": 4
-  },
-  {
-    "date": "2026-10-31",
-    "venue": "jingu",
-    "title": "東京六大学野球秋季リーグ戦",
-    "open": 12.5,
-    "start": 13,
-    "dur": 4
-  },
   {
     "date": "2026-11-01",
     "venue": "jingu",
@@ -718,24 +190,24 @@ window.SCRAPED_EVENTS = [
     "date": "2026-11-19",
     "venue": "jingu",
     "title": "明治神宮外苑創建百年記念　第五十七回　明治神宮野球大会",
-    "open": null,
-    "start": null,
+    "open": 8,
+    "start": 8.5,
     "dur": 1.5
   },
   {
     "date": "2026-11-20",
     "venue": "jingu",
     "title": "明治神宮外苑創建百年記念　第五十七回　明治神宮野球大会",
-    "open": null,
-    "start": null,
+    "open": 8,
+    "start": 8.5,
     "dur": 1.5
   },
   {
     "date": "2026-11-21",
     "venue": "jingu",
     "title": "明治神宮外苑創建百年記念　第五十七回　明治神宮野球大会",
-    "open": null,
-    "start": null,
+    "open": 8,
+    "start": 8.5,
     "dur": 1.5
   },
   {
@@ -758,8 +230,8 @@ window.SCRAPED_EVENTS = [
     "date": "2026-11-23",
     "venue": "jingu",
     "title": "明治神宮外苑創建百年記念　第五十七回　明治神宮野球大会",
-    "open": null,
-    "start": null,
+    "open": 9.5,
+    "start": 10,
     "dur": 1.5
   },
   {
@@ -776,6 +248,14 @@ window.SCRAPED_EVENTS = [
     "title": "明治神宮外苑創建百年記念　第五十七回　明治神宮野球大会",
     "open": null,
     "start": null,
+    "dur": 1.5
+  },
+  {
+    "date": "2026-11-25",
+    "venue": "jingu",
+    "title": "明治神宮外苑創建百年記念　第五十七回　明治神宮野球大会",
+    "open": 9.5,
+    "start": 10,
     "dur": 1.5
   },
   {
@@ -1068,11 +548,27 @@ window.SCRAPED_EVENTS = [
   },
   {
     "date": "2027-03-12",
+    "venue": "jingu",
+    "title": "東京ヤクルト vs 福岡ソフトバンク",
+    "open": 14,
+    "start": 15,
+    "dur": 3
+  },
+  {
+    "date": "2027-03-12",
     "venue": "rugby",
     "title": "NTTジャパンラグビー リーグワン 2026-27 DIVISION.1 第11節 浦安DR vs 横浜E",
     "open": null,
     "start": null,
     "dur": null
+  },
+  {
+    "date": "2027-03-13",
+    "venue": "jingu",
+    "title": "東京ヤクルト vs 阪神",
+    "open": 14,
+    "start": 15,
+    "dur": 3
   },
   {
     "date": "2027-03-13",
@@ -1084,11 +580,35 @@ window.SCRAPED_EVENTS = [
   },
   {
     "date": "2027-03-14",
+    "venue": "jingu",
+    "title": "東京ヤクルト vs 阪神",
+    "open": 12,
+    "start": 13,
+    "dur": 3
+  },
+  {
+    "date": "2027-03-14",
     "venue": "mufg",
     "title": "２０２６／２７明治安田Ｊ１リーグ「MUFG THE国立DAY」第26節：ジェフユナイテッド千葉 vs 浦和レッズ",
     "open": null,
     "start": null,
     "dur": null
+  },
+  {
+    "date": "2027-03-16",
+    "venue": "jingu",
+    "title": "東京ヤクルト vs 北海道日本ハム",
+    "open": 14,
+    "start": 15,
+    "dur": 3
+  },
+  {
+    "date": "2027-03-17",
+    "venue": "jingu",
+    "title": "東京ヤクルト vs 北海道日本ハム",
+    "open": 12,
+    "start": 13,
+    "dur": 3
   },
   {
     "date": "2027-03-20",
