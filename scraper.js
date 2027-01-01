@@ -138,7 +138,7 @@ async function scrapeMUFG() {
       console.log(`  ${label}: ${count}件`);
     }
     if (tab === 'calendar' && tabCount === 0) {
-      console.warn('  警告: カレンダータブから1件も取得できませんでした (ページ構造の変更の可能性)');
+      throw new Error('カレンダータブから1件も取得できません (ページ構造の変更の可能性)');
     }
   }
   console.log(`[国立競技場] 計${events.length}件`);
@@ -238,79 +238,81 @@ function parseMufgTime(text, date, baseDur) {
   return { open, start, dur: last - start + baseDur };
 }
 
-// ── 秩父宮 (HTML リスト + 個別ページ) ──────────────────────────────────────
+// ── 秩父宮 (月別ページ) ─────────────────────────────────────────────────────
 async function scrapeChichibunomiya() {
-  console.log('[秩父宮] リスト取得中...');
-  const html  = await fetchText('https://www.jpnsport.go.jp/chichibunomiya/event/tabid/59/Default.aspx');
-  const rows  = [...html.matchAll(/<tr[\s\S]*?<\/tr>/g)];
-  const links = [];
-
-  for (const row of rows) {
-    const dateM = row[0].match(/(\d{4})\/(\d{2})\/(\d{2})/);
-    const linkM = row[0].match(/href="([^"]+(?:&amp;|&)?eid=\d+[^"]*)"/);
-    const nameM = row[0].match(/<a[^>]*>([\s\S]*?)<\/a>/);
-    if (!dateM || !linkM) continue;
-
-    const [, y, m, d] = dateM;
-    const evY = parseInt(y), evM = parseInt(m), evD = parseInt(d);
-    if (!inTargetRange(evY, evM)) continue;
-
-    const title  = nameM ? nameM[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : '';
-    const rawUrl = linkM[1].replace(/&amp;/g, '&');
-    const url    = rawUrl.startsWith('http') ? rawUrl : `https://www.jpnsport.go.jp${rawUrl}`;
-    links.push({ date: dateStr(evY, evM, evD), url, title });
-  }
-
-  console.log(`[秩父宮] ${links.length}件の個別ページを並列取得中...`);
-
-  const results = await Promise.all(links.map(async ({ date, url, title }) => {
-    try {
-      const detail = await fetchText(url);
-      const text   = detail.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-
-      const openM  = text.match(/開場時間\s*([\d：:時]+|未定)/);
-      const startM = text.match(/開始時間[\s\S]*?(\d{1,2}[：:]\d{2})/);
-
-      const start = startM ? toH(startM[1]) : null;
-      let   open  = openM && openM[1] !== '未定' ? toH(openM[1]) : null;
-      if (start !== null && open === null) open = start - 0.5;
-
-      // 開始時間以降に複数試合がある場合は最後の時刻を終了推定に使う
-      let lastStart = start;
-      if (startM) {
-        const afterStart = text.substring(text.indexOf(startM[0]));
-        const allTimes = [...afterStart.matchAll(/\d{1,2}[：:]\d{2}/g)].map(m => toH(m[0])).filter(h => h !== null);
-        if (allTimes.length > 0) lastStart = Math.max(...allTimes);
-      }
-
-      return { date, venue: 'rugby', title, open, start, lastStart };
-    } catch { return null; }
-  }));
-
+  console.log('[秩父宮] HTML取得中...');
   const events = [];
-  for (const ev of results) {
-    if (!ev || ev.start === null) continue;
-    const isUniversity = ev.title.includes('大学') || ev.title.includes('セブンズ');
-    const baseDur = isUniversity ? 6.0 : 2.0;
-    const dur = ev.lastStart > ev.start ? (ev.lastStart - ev.start + 2.0) : baseDur;
-    events.push({ date: ev.date, venue: 'rugby', title: ev.title, open: ev.open, start: ev.start, dur });
+  let fetched  = 0;
+
+  for (const { year, month } of targetMonths) {
+    const label = `${year}/${pad(month)}`;
+    let html;
+    try { html = await fetchText(`https://www.jpnsport.go.jp/rugby/event/${year}${pad(month)}.html`); }
+    catch (e) { console.warn(`  ${label}: スキップ (${e.message})`); continue; }
+    fetched++;
+
+    const found = parseRugbyPage(html).filter(ev => {
+      const [y, m] = ev.date.split('-').map(Number);
+      return inTargetRange(y, m);
+    });
+    events.push(...found);
+    console.log(`  ${label}: ${found.length}件`);
   }
-  console.log(`[秩父宮] ${events.length}件`);
+
+  if (fetched === 0) throw new Error('月別ページを1つも取得できません (URL変更の可能性)');
+  if (events.length === 0) throw new Error('予定を1件も読み取れません (ページ構造の変更の可能性)');
+  console.log(`[秩父宮] 計${events.length}件`);
+  return events;
+}
+
+function parseRugbyPage(html) {
+  const events = [];
+  for (const [raw] of html.matchAll(/<li class="event-list__item"[\s\S]*?<\/li>/g)) {
+    const titleM = raw.match(/<h3 class="event-list__title"[^>]*>([\s\S]*?)<\/h3>/);
+    const dateM  = raw.match(/<time[^>]*datetime="(\d{4}-\d{2}-\d{2})/);
+    const title  = titleM ? htmlToText(titleM[1]) : '';
+    if (!title || !dateM) continue;
+
+    // "開場時間 10時30分 開始時間 12時00分" (どちらも未掲載のことがある)
+    const text   = htmlToText(raw);
+    const openM  = text.match(/開場時間\s*(\d{1,2}[：:時]\d{2})/);
+    const startM = text.match(/開始時間\s*(\d{1,2}[：:時]\d{2})/);
+    const start  = startM ? toH(startM[1]) : null;
+    let   open   = openM ? toH(openM[1]) : null;
+    if (start !== null && open === null) open = start - 0.5; // 開場時刻の掲載なし→30分前と推定
+
+    // 試合ごとに1件ずつ載るため1試合2時間。7人制の大会は1日がかり
+    const dur = start === null ? null : (/セブンズ|7人制/.test(title) ? 6.0 : 2.0);
+    events.push({ date: dateM[1], venue: 'rugby', title, open, start, dur });
+  }
   return events;
 }
 
 // ── メイン ──────────────────────────────────────────────────────────────────
+// 1会場の取得に失敗しても他会場の更新は止めず、その会場は前回のデータを残す
+async function orPrevious(venue, scrape) {
+  try { return await scrape(); }
+  catch (e) {
+    const prev = previousEvents().filter(ev => ev.venue === venue);
+    console.error(`警告: ${venue} の取得に失敗。前回の${prev.length}件を残します (${e.message})`);
+    return prev;
+  }
+}
+
+function previousEvents() {
+  const m = fs.readFileSync(OUT_FILE, 'utf8').match(/window\.SCRAPED_EVENTS = (\[[\s\S]*\]);/);
+  return m ? JSON.parse(m[1]) : [];
+}
+
 async function main() {
   console.log('=== 外苑前 スクレイパー ===\n');
   const t0 = Date.now();
 
-  const [jingu, mufg, rugby] = await Promise.all([
-    scrapeJingu(),
-    scrapeMUFG(),
-    scrapeChichibunomiya(),
-  ]);
-
-  const all = [...jingu, ...mufg, ...rugby];
+  const all = (await Promise.all([
+    orPrevious('jingu', scrapeJingu),
+    orPrevious('mufg',  scrapeMUFG),
+    orPrevious('rugby', scrapeChichibunomiya),
+  ])).flat();
   all.sort((a, b) => a.date.localeCompare(b.date));
 
   const generated = new Date().toLocaleString('ja-JP');
@@ -329,4 +331,4 @@ if (require.main === module) {
   main().catch(err => { console.error('エラー:', err.message); process.exit(1); });
 }
 
-module.exports = { parseMufgPage, parseMufgTime, scrapeMUFG };
+module.exports = { parseMufgPage, parseMufgTime, scrapeMUFG, parseRugbyPage, scrapeChichibunomiya };
