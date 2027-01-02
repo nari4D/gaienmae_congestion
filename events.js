@@ -1,6 +1,6 @@
-// 自動生成 — 2027/1/1 18:00:22
+// 自動生成 — 2027/1/2 18:00:11
 // 青年館の2026年以前は index.html の MANUAL_EVENTS
-window.SCRAPED_EVENTS_UPDATED = "2027/1/1 18:00:22";
+window.SCRAPED_EVENTS_UPDATED = "2027/1/2 18:00:11";
 window.SCRAPED_EVENTS = [
   {
     "date": "2026-11-01",
@@ -609,6 +609,14 @@ window.SCRAPED_EVENTS = [
     "open": 7.5,
     "start": 8.5,
     "dur": 4.75
+  },
+  {
+    "date": "2027-02-05",
+    "venue": "mufg",
+    "title": "NTTジャパンラグビー リーグワン 2026-27 ディビジョン1 第6節 浦安D-Rocks vs 東京サントリーサンゴリアス",
+    "open": 18.083333333333332,
+    "start": 19.083333333333332,
+    "dur": 2
   },
   {
     "date": "2027-02-05",
